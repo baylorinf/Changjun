@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>长郡中学实景索引 · 南门口校区</title>
+<style>:root{
+ --ink:#122d37;--navy:#0d2934;--faint:#56666e;--red:#bd4227;--paper:#f8f7f1;
+ --line:#d8dcd5;--mint:#bcecc8;--pine:#08604e;--rule:rgba(255,255,255,.22);
+ font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);
+ background:var(--paper);font-synthesis:weight;line-height:1.65;text-rendering:optimizeLegibility
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px}
+body,p,h1,h2,h3{margin:0}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:#87989b}
+a:hover{color:var(--red);text-decoration:underline}
+button,input{color:inherit;font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ef7729;outline-offset:4px}
+.wrap{width:min(1190px,92vw);margin-inline:auto}
+.mono,.count,.num,.id,.rail a:before,time{font-variant-numeric:tabular-nums;font-family:"Bahnschrift","DIN Alternate",Arial,sans-serif}
+header{background:var(--navy);color:#f7f6ec;border-top:5px solid #ea7546}
+.eyebrow{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule);font-size:13px;color:#c8d6d7;letter-spacing:.06em}
+.eyebrow strong{letter-spacing:.13em;color:var(--mint)}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 305px;align-items:end;gap:25px;padding:34px 0 35px}
+h1{font-size:clamp(30px,4.9vw,61px);letter-spacing:-.045em;line-height:1.3}
+h1 span{color:var(--mint);margin-left:.3em}
+.subtitle{font-size:15px;color:#c5d5d6;margin-top:15px;max-width:45em}
+.counts{display:flex;gap:24px;align-items:flex-end;justify-content:flex-end}
+.counts p{font-size:13px;color:#bacfd1;white-space:nowrap}
+.count{display:block;font-size:44px;font-weight:600;color:#faf7e8;letter-spacing:-.03em;line-height:1.05}
+.tools{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid #c0c9c5}
+.tools .wrap{display:flex;align-items:center;gap:16px;min-height:69px;padding:12px 0}
+.choices{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.choices button,.clear{border:0;font-size:14px;font-weight:600;line-height:1.5;background:transparent;padding:7px 13px;border-radius:6px;white-space:nowrap}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.choices button[aria-pressed=false]:hover,.clear:hover{background:#eaece5}
+.search{display:flex;gap:10px;align-items:center;margin-left:auto}
+.search label,.qty{white-space:nowrap;font-size:13px;color:var(--faint)}
+input[type=search]{border:1px solid #adbab6;background:white;font-size:14px;border-radius:6px;padding:7px 10px;width:230px;max-width:100%;line-height:1.5}
+input::placeholder{color:#74818b}
+.layout{display:grid;grid-template-columns:204px minmax(0,1fr);gap:51px;padding:32px 0 50px}
+.rail{position:sticky;top:99px;height:max-content;max-height:calc(100vh - 113px);overflow-y:auto}
+.rail>p:first-child{font-size:12px;font-weight:700;color:#65757a;letter-spacing:.2em;margin:2px 0 11px 10px}
+.rail a{font-size:14px;font-weight:600;text-decoration:none;border-left:2px solid transparent;display:flex;gap:13px;align-items:center;padding:9px 6px 9px 9px;line-height:1.55}
+.rail a:before{content:attr(data-num);font-size:12px;color:#778990}
+.rail a[aria-current],.rail a:hover{color:var(--pine);background:#e5ece2;border-color:var(--pine)}
+.rail a[aria-current]:before{color:var(--pine)}
+.rail small{display:block;margin-top:20px;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--faint);font-size:12px}
+.rail .home{font-size:12px;margin-top:12px;width:max-content}
+.rail .home:before{display:none}
+main{min-width:0}
+.intro{display:flex;column-gap:17px;align-items:baseline;font-size:14px;line-height:1.82;color:#3e5458;padding:14px 18px 15px;background:#edf0e7;border-left:3px solid #6c917e}
+.intro strong{white-space:nowrap;color:var(--pine)}
+section{margin-top:44px}
+section:first-of-type{margin-top:31px}
+.sec{display:flex;gap:15px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.num{color:var(--red);font-size:17px;font-weight:700}
+h2{font-size:26px;line-height:1.45;letter-spacing:-.024em}
+.sec .qty{margin-left:auto}
+.guide{font-size:14px;line-height:1.8;color:var(--faint);margin-bottom:8px}
+article{display:grid;grid-template-columns:51px minmax(0,1fr) 113px;gap:15px;align-items:start;padding:22px 0 21px}
+article+article{border-top:1px solid var(--line)}
+article:target{background:#e8f1e2;box-shadow:10px 0 #e8f1e2,-10px 0 #e8f1e2}
+.ident{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:2px}
+.id{color:#4d6268;font-size:13px;letter-spacing:.044em;font-weight:600}
+.kind{width:100%;text-align:center;font-size:12px;color:#095844;background:#dcebe1;line-height:1.45;padding:3px 0;border-radius:3px;font-weight:600}
+.k-1{color:#8a361e;background:#f7e2d5}
+.k-2{color:#435a69;background:#e2e8eb}
+h3{font-size:18px;letter-spacing:-.018em;line-height:1.45}
+.view p{color:#40545b;line-height:1.8;font-size:14.5px;margin:6px 0 9px}
+.meta{font-size:12px;color:#596b71;display:flex;gap:5px 0;align-items:baseline;flex-wrap:wrap}
+.meta>*+*:before{content:"·";margin:0 9px;font-weight:900}
+.meta a{font-weight:600;text-decoration:none}
+.meta a:hover{text-decoration:underline}
+.when{font-weight:600;color:var(--pine)}
+.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:1px}
+.open{font-size:14px;font-weight:650;text-decoration:none;line-height:1.5;min-width:94px;background:transparent;border:1px solid #98ada3;color:var(--pine);display:inline-flex;gap:11px;justify-content:center;padding:7px 10px;border-radius:6px}
+.open:after{content:"↗";font-size:13px;font-family:Arial,"Microsoft YaHei",sans-serif}
+.open:hover,.open:focus-visible{background:var(--pine);color:white;text-decoration:none;border-color:var(--pine)}
+.open:visited{border-color:#b4a0ac;color:#764568}
+.open:visited:hover{color:#fff;border-color:var(--pine)}
+.source{font-size:12px;padding:1px 4px;color:#526667;margin-right:5px}
+#empty{padding:36px;text-align:center}
+.clear{margin:8px;color:var(--pine);border:1px solid #98ada3}
+footer{border-top:1px solid #b8c6c1;padding:22px 0 46px;font-size:12px;color:#5e7077}
+footer .wrap{display:flex;gap:22px;justify-content:space-between}
+footer a{white-space:nowrap}
+@media(max-width:1050px){
+ .layout{grid-template-columns:192px minmax(0,1fr);gap:25px}
+ .choices button{padding:7px 9px}
+ .search label{display:none}
+ .search input[type=search]{width:204px}
+ article{gap:12px;grid-template-columns:47px minmax(0,1fr) 96px}
+ .counts{gap:18px}
+ .mast{grid-template-columns:minmax(0,1fr) 245px}
+}
+@media(max-width:860px){
+ html{scroll-padding-top:16px}
+ .tools,.rail{position:static}
+ .layout{display:block;padding-top:18px}
+ .rail{max-height:none;display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px}
+ .rail>p,.rail small,.rail a.home{display:none}
+ .rail a{font-size:13px;gap:7px;padding-block:6px}
+ .tools .wrap{display:grid;grid-template-columns:1fr auto;gap:9px}
+ .choices{grid-column:1/-1}
+ .search{margin-left:0;min-width:0}
+ .search input[type=search]{width:100%}
+ .mast{display:block;padding:24px 0}
+ .counts{margin-top:21px;justify-content:flex-start}
+ .counts p{display:flex;align-items:baseline;gap:7px}
+ .count{font-size:26px}
+ .subtitle{font-size:14px}
+}
+@media(max-width:580px){
+ .wrap{width:91vw}
+ .eyebrow{font-size:11px;letter-spacing:0;gap:5px;padding:13px 0}
+ h1{font-size:clamp(26px,7vw,38px)}
+ .mast{padding:22px 0 20px}
+ .subtitle{margin-top:10px;font-size:13px}
+ .counts{gap:18px;margin-top:16px}
+ .count{font-size:22px}
+ .counts p{font-size:12px}
+ .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.choices button{font-size:12px;padding:5px 1px;background:#edf0e9}
+ .rail a{font-size:12px;padding:7px 2px 7px 4px}
+ .rail a:before{font-size:10px}
+ .intro{display:block;font-size:13px;padding:11px 13px}
+ .intro strong{margin-right:.65em}
+ section{margin-top:32px}
+ .sec{gap:9px}
+ h2{font-size:20px}
+ .num{font-size:15px}
+ .qty{font-size:12px}
+ .guide{font-size:13px}
+ article{display:grid;grid-template-columns:45px minmax(0,1fr);gap:11px;padding:20px 0}
+ h3{font-size:17px}
+ .view p{font-size:14px}
+ .actions{grid-column:2;justify-content:flex-start;align-items:center;gap:13px}
+ .open{font-size:13px;padding-block:6px;min-width:86px}
+ .ident .id{font-size:12px}
+ .source{font-size:13px}
+ .meta>*+*:before{margin:0 6px}
+ footer .wrap{display:block}
+}
+@media print{
+ body{background:white;font-size:10pt}
+ .wrap{width:100%}
+ header{background:none;border:0;color:var(--ink)}
+ .eyebrow,.eyebrow strong,.subtitle,h1 span{color:var(--ink)}
+ .eyebrow{padding:0}
+ .mast{padding:12px 0;display:block}
+ h1{font-size:24pt}
+ .counts,.tools,.rail,.source,footer a{display:none}
+ .layout{display:block;padding:0}
+ .intro{padding:6px 12px}
+ .view p,.guide,.intro{font-size:10pt}
+ .meta{font-size:8.5pt}
+ article{break-inside:avoid;padding:11px 0}
+ h3{font-size:12pt}
+ h2{font-size:17pt}
+ .sec,.guide{break-after:avoid}
+ .sec{margin-bottom:4px}
+ section,section:first-of-type{margin-top:23px}
+ .open{padding:3px;border:0;font-size:10pt;min-width:0}
+}
+
+
+.view .estimate{padding-left:11px;border-left:2px solid #b4cabc;font-size:13.5px;color:#50656a}
+.estimate b{color:var(--pine);margin-right:.68em}
+.view p a{font-size:.93em;color:var(--pine);font-weight:600}
+.view p a:hover{color:var(--red)}
+.choices button{padding-inline:10px}
+.rail small{line-height:1.82}
+.kind.k-3{background:#e9e2fb;color:#513785}
+@media(max-width:1050px){.choices button{padding-inline:6px}}
+@media(min-width:861px) and (max-width:945px){.choices button{font-size:13px;padding-inline:5px}.tools .wrap{gap:10px}.search input[type=search]{width:174px}}
+@media(max-width:580px){.choices{grid-template-columns:repeat(4,1fr)}.choices button{padding:6px 0}.view .estimate{font-size:13px}.counts{gap:14px}.counts p{gap:4px}.eyebrow{flex-wrap:wrap}}
+@media print{.view .estimate{font-size:9pt}}
+</style></head>
+<body id="top">
+<header><div class="wrap"><div class="eyebrow"><strong>南门口校区</strong><span>长沙市天心区学院街 24 号</span></div>
+<div class="mast"><div><h1>长郡中学<span>实景索引</span></h1><p class="subtitle">从登仁桥巷上坡进校，沿院士路走到澄池。按地点对照校区影像与文字记录，了解游戏里的建筑和室内细节是怎样复原的。</p></div>
+<div class="counts"><p><span class="count">126</span>条记录</p><p><span class="count">83</span>张实拍</p><p><span class="count">70</span>个来源页</p></div></div></div></header>
+<div class="tools"><div class="wrap"><div class="choices" role="group" aria-label="筛选资料"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="recent" aria-pressed="false">2026 发布</button><button type="button" data-filter="pics" aria-pressed="false">实拍与组图</button><button type="button" data-filter="vid" aria-pressed="false">视频</button><button type="button" data-filter="map" aria-pressed="false">地图与卫星</button><button type="button" data-filter="inside" aria-pressed="false">室内</button><button type="button" data-filter="text" aria-pressed="false">文字</button><button type="button" data-filter="estimate" aria-pressed="false">复原说明</button></div>
+<div class="search"><label for="word">查找</label><input type="search" id="word" placeholder="二教、敏园、乒乓球…" aria-label="查找地点或编号" autocomplete="off"></div>
+<span id="total" class="qty" aria-live="polite">126 条</span></div></div>
+<div class="wrap layout"><nav class="rail" aria-label="按地点浏览"><p>按地点浏览</p><a data-num="A" href="#school">总图与航拍</a><a data-num="B" href="#gate">上坡路与正门</a><a data-num="C" href="#avenue">院士路与两座庭院</a><a data-num="D" href="#class">教学楼与洗手间</a><a data-num="E" href="#pond">老校门与澄池</a><a data-num="F" href="#museum">科学馆与办公楼</a><a data-num="G" href="#sports">运动场与地下空间</a><a data-num="H" href="#food">食堂、公寓与校服</a>
+<small>索引只链接原站，不收录实拍文件。部分站点可能要求验证，原图打不开时可点出处查看图文。航拍时间对应原站公开预览。</small><a class="home" href="#top">↑　回到页首</a></nav>
+<main><div class="intro"><strong>怎样核对</strong><span>方位按校区示意图的北箭头标注。现场或活动日期与发布日期分列，刊发年份不代表拍摄年份。文中标为「复原说明」的部分交代了哪些细节来自现场回忆、比例估算或游戏设计。</span></div>
+<div hidden id="empty"><p>没有找到相符的记录。</p><button id="reset" class="clear">清除筛选</button></div>
+<section id="school"><div class="sec"><span class="num">A</span><h2>校区总图与近年变化</h2><span class="qty">6 条</span></div><p class="guide">正门在南，田径场在北。两份旧示意图可查楼名和方位。对照 2025 年卫星影像与 2026 年航拍，能看到篮球场西侧从教工宿舍用地变成露天球场。</p>
+<article id="A01" data-keys="map estimate" data-info="卫星影像与采集信息 Vantor · Esri World Imagery 宿舍 学生公寓">
+<div class="ident"><a class="id" href="#A01">A01</a><span class="kind k-1">卫星</span></div>
+<div class="view"><h3>校区全貌与球场西侧空地</h3><p>留意球场西面的空地。2020、2024 年图上两排教工宿舍在这期影像中已难辨认。此处图层会更新，采集日期可在元数据页复核。</p><p class="estimate"><b>复原说明</b>该期影像的标称地面分辨率约 0.34 米，定位精度约 8.5 米。轮廓用于对齐街区，不能精确定位门窗。</p><div class="meta"><span class="when">2025-08-29 采集</span><span>Vantor · Esri World Imagery</span></div></div>
+<div class="actions"><a class="open" href="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=112.96782,28.1882,112.97078,28.19136&amp;bboxSR=4326&amp;size=900,1086&amp;imageSR=3857&amp;format=jpg&amp;f=image" target="_blank" rel="noopener noreferrer">看影像</a><a class="source" href="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=112.96882%2C28.1899&amp;geometryType=esriGeometryPoint&amp;sr=4326&amp;layers=all&amp;tolerance=1&amp;mapExtent=112.96782%2C28.1882%2C112.97078%2C28.19136&amp;imageDisplay=900%2C1086%2C96&amp;returnGeometry=false&amp;f=json" target="_blank" rel="noopener noreferrer">影像信息</a></div></article>
+<article id="A02" data-keys="map" data-info="高一新生入学知识能力测试安排 长郡中学 · 新生通知 地下停车场 地库 车库 地下 B1 宿舍 学生公寓 校门 正门">
+<div class="ident"><a class="id" href="#A02">A02</a><span class="kind k-1">示意图</span></div>
+<div class="view"><h3>新生测试附图 · 教学楼与西侧连廊</h3><p>先按北箭头认正门，再找四座教学楼的连接段。图上的教工宿舍西南侧写有「老干活动中心（2 层）」。图中没有给出地下球场的平面。</p><div class="meta"><span class="when">制图年未注明</span><span>长郡中学 · 新生通知</span><span>发布 <time datetime="2024-08-12">2024-08-12</time></span></div></div>
+<div class="actions"><a class="open" href="https://s.114study.com/images/202408/20240812094718928.PNG" target="_blank" rel="noopener noreferrer">看图</a><a class="source" href="https://guoji.114study.com/school/cjzx/news/23266/" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="A03" data-keys="map" data-info="高一新生分班结果查询 长郡中学 · 长沙新东方">
+<div class="ident"><a class="id" href="#A03">A03</a><span class="kind k-1">示意图</span></div>
+<div class="view"><h3>放大看北端与西北角</h3><p>较早的清晰版可辨体育器材室、配电房、保管室和木工房等小字。示意图只用于核对命名与关系，框线不代表实测尺寸。</p><div class="meta"><span class="when">制图年未注明</span><span>长郡中学 · 长沙新东方</span><span>发布 <time datetime="2020-08-21">2020-08-21</time></span></div></div>
+<div class="actions"><a class="open" href="https://file.xdf.cn/uploads/200821/1248_200821094650ixLmWouA0iBEM1QK.jpg" target="_blank" rel="noopener noreferrer">看图</a><a class="source" href="https://cs.xdf.cn/zk/xgy/202008/218598396.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="A04" data-keys="recent vid estimate" data-info=" 拾光创影 · 光厂 三教 沉勇楼 四教 弘毅楼 航拍 无人机 视频">
+<div class="ident"><a class="id" href="#A04">A04</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>三教、四教与办公楼同框 · 01:58–02:02</h3><p>镜头朝北，蓝色跑道在右。左下为三教，左上为四教，办公楼接在四教东端。三教东端与办公楼之间有露天庭院，画面中未见直连两楼的架空廊道。</p><p class="estimate"><b>复原说明</b>树冠遮挡部分底层，楼高、门洞和内部通行方式按比例与玩法补足。</p><div class="meta"><span class="when">2026 年创作，拍摄日未注明</span><span>拾光创影 · 光厂</span><span>发布 <time datetime="2026-08-29">2026-08-29</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.vjshi.com/watch/45466095.html" target="_blank" rel="noopener noreferrer">看预览</a></div></article>
+<article id="A05" data-keys="recent vid estimate" data-info=" 拾光创影 · 光厂 二教 笃实楼 四教 弘毅楼 宿舍 学生公寓 航拍 无人机 视频">
+<div class="ident"><a class="id" href="#A05">A05</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>西侧连廊与新球场 · 02:20–02:23</h3><p>三、四教的西端折回相接。对照 <a href="#A02" data-jump>A02</a> 的教工宿舍区域，西南角可辨三片并排的南北向羽毛球场，东侧还有横向球场。</p><p class="estimate"><b>复原说明</b>树木和二教挡住部分边线，球场总数与边界采用近似布局。</p><div class="meta"><span class="when">2026 年创作，拍摄日未注明</span><span>拾光创影 · 光厂</span><span>发布 <time datetime="2026-08-29">2026-08-29</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.vjshi.com/watch/45466095.html" target="_blank" rel="noopener noreferrer">看预览</a></div></article>
+<article id="A06" data-keys="recent vid estimate" data-info=" 拾光创影 · 光厂 二教 笃实楼 觉园 覺園 外廊 走廊 航拍 无人机 视频">
+<div class="ident"><a class="id" href="#A06">A06</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>一、二教与校徽塔楼 · 01:18、02:27–02:30</h3><p>俯视觉园和两侧楼身。二教外廊有蓝柱、浅色栏板和长条透光雨棚。东端塔楼南面是深灰色三开间框架，背墙蓝色，顶部带校徽。</p><p class="estimate"><b>复原说明</b>由 <a href="#A01" data-jump>A01</a> 和航拍估计二教正立面宽约 45 米，校徽塔楼占约四分之一。</p><div class="meta"><span class="when">2026 年创作，拍摄日未注明</span><span>拾光创影 · 光厂</span><span>发布 <time datetime="2026-08-29">2026-08-29</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.vjshi.com/watch/45466095.html" target="_blank" rel="noopener noreferrer">看预览</a></div></article>
+</section>
+<section id="gate"><div class="sec"><span class="num">B</span><h2>登仁桥巷与正门</h2><span class="qty">15 条</span></div><p class="guide">从巷子下方向北上坡，到门内再回头看。坡顶的黄网格、横向斑马线与校门内的雨棚可作定位参照。高考和校庆期间，旗帜、横幅与围挡会变化。</p>
+<article id="B01" data-keys="recent pics" data-info="考前走访长郡中学考点 羊城派 · 新浪 校门 正门">
+<div class="ident"><a class="id" href="#B01">B01</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从登仁桥巷坡下望向长郡</h3><p>沿灰色路面向上看。左边是小店和较低的屋顶，右边是连片浅色雨棚与高楼，校门横在坡顶。对齐校名上方的楼顶与校徽。</p><div class="meta"><span class="when">2026-06-03 走访</span><span>羊城派 · 新浪</span><span>发布 <time datetime="2026-06-04">2026-06-04</time></span></div></div>
+<div class="actions"><a class="open" href="https://k.sinaimg.cn/n/sinakd20260604s/391/w2048h1543/20260604/3234-9320812c8173edd5423cde2931c91013.jpg/w700d1q75cms.jpg?by=cms_fixed_width" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://k.sina.com.cn/article_5787187353_v158f17899020024ke4.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B02" data-keys="recent pics" data-info="高考落幕现场组图 红网">
+<div class="ident"><a class="id" href="#B02">B02</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>坡道远景</h3><p>从街巷望向考点，两边的店面、白棚、蓝色标牌和黄墙一起入镜。用同一排檐口核对道路收窄的透视。</p><div class="meta"><span class="when">2026-06-09 现场</span><span>红网</span><span>发布 <time datetime="2026-06-10">2026-06-10</time></span></div></div>
+<div class="actions"><a class="open" href="https://imgs.rednet.cn/data/24/IMAGE_TENANT_LIB/IMAGE/779/2026/6/9/92fb4d15d1424277aa54e0a008219dcd.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hn.rednet.cn/m/content/646040/91/15988938.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B03" data-keys="recent pics" data-info="加速奔跑！青春不散场！ 长沙晚报">
+<div class="ident"><a class="id" href="#B03">B03</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>沿登仁桥巷望向校内</h3><p>黄色中线、白色方向箭头、横向减速标线与斑马线连成一段。穿过门洞可看见院士路尽头的大屏。</p><div class="meta"><span class="when">2026-06-09 下午</span><span>长沙晚报</span><span>发布 <time datetime="2026-06-09">2026-06-09</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2026/2026/06/09/contribution/sub_104/103190/20260609/78099adc308875a93132ec483316c2b1watermark16a27fc106e4b2.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/160/20260609/981650.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B04" data-keys="recent pics" data-info="出发！少年——2026湖南高考首日现场直击 红网 · 新浪湖南 校门 正门">
+<div class="ident"><a class="id" href="#B04">B04</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>街角斜看整座校门</h3><p>左侧茶铺的斜屋顶和圆招牌挨着校门。向右能看到高楼、蓝色路牌、圆顶路灯和斑马线。</p><div class="meta"><span class="when">2026-06-07 现场</span><span>红网 · 新浪湖南</span><span>发布 <time datetime="2026-06-08">2026-06-08</time></span></div></div>
+<div class="actions"><a class="open" href="https://n.sinaimg.cn/hunan/crawl/163/w550h413/20260608/e6ef-f735462ad4e4fd0df759848ea29f6d3c.png" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.sina.cn/news/2026-06-08/detail-iniasfpu5619404.d.html?pos=399" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B05" data-keys="recent pics" data-info="出发！少年——2026湖南高考首日现场直击 红网 · 新浪湖南 校门 正门">
+<div class="ident"><a class="id" href="#B05">B05</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>清晨的校门正面</h3><p>右侧的白色圆顶路灯与街巷指示牌同框。当天门顶竖着八面彩旗，后方可见蓝灰色横窗和树冠。</p><div class="meta"><span class="when">2026-06-07 早上 7 时 40 分</span><span>红网 · 新浪湖南</span><span>发布 <time datetime="2026-06-08">2026-06-08</time></span></div></div>
+<div class="actions"><a class="open" href="https://n.sinaimg.cn/hunan/crawl/163/w550h413/20260608/e072-60e25d9d14360498be9520f1aab372d4.png" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.sina.cn/news/2026-06-08/detail-iniasfpu5619404.d.html?pos=399" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B06" data-keys="recent pics" data-info="加速奔跑！青春不散场！ 长沙晚报">
+<div class="ident"><a class="id" href="#B06">B06</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>西侧门柱与茶铺夹角</h3><p>从低处看门柱、石球与灰瓦茶铺。两者之间有一根电线杆，校内的浅灰色折角屋顶和蓝色窗带高过门楣。</p><div class="meta"><span class="when">2026-06-09 上午</span><span>长沙晚报</span><span>发布 <time datetime="2026-06-09">2026-06-09</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2026/2026/06/09/contribution/sub_104/103190/20260609/cbc3455eb6a8b3e2ec0adbea17ffa461watermark16a27fcd220ce0.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/160/20260609/981650.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B07" data-keys="recent pics" data-info="加速奔跑！青春不散场！ 长沙晚报">
+<div class="ident"><a class="id" href="#B07">B07</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>贴近地面仰看门厅</h3><p>黄色斜格跨过圆形井盖。抬头可见三条狭长采光板和四列筒灯，前后檐都有格栅。</p><div class="meta"><span class="when">2026-06-09 下午</span><span>长沙晚报</span><span>发布 <time datetime="2026-06-09">2026-06-09</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2026/2026/06/09/contribution/sub_104/103190/20260609/0a1c6df9a479cf7b4428d654283815ffwatermark16a27fbc973555.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/160/20260609/981650.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B08" data-keys="recent pics" data-info="高考落幕现场组图 红网">
+<div class="ident"><a class="id" href="#B08">B08</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>左前方仰看门楣</h3><p>四个校名字、下方竖向格栅、石材板缝和左手边的圆招牌同框。旗帜为当日布置。</p><div class="meta"><span class="when">2026-06-09 现场</span><span>红网</span><span>发布 <time datetime="2026-06-10">2026-06-10</time></span></div></div>
+<div class="actions"><a class="open" href="https://imgs.rednet.cn/data/24/IMAGE_TENANT_LIB/IMAGE/779/2026/6/9/15ba460a50b44d998339961605e7b6ff.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hn.rednet.cn/m/content/646040/91/15988938.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B09" data-keys="recent pics" data-info="高考落幕现场组图 红网">
+<div class="ident"><a class="id" href="#B09">B09</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>偏右高位俯视</h3><p>对照门洞、两根内柱、右侧纵向牌匾和人群的相对高度。临时隔离设施只反映考点当天状态。</p><div class="meta"><span class="when">2026-06-09 现场</span><span>红网</span><span>发布 <time datetime="2026-06-10">2026-06-10</time></span></div></div>
+<div class="actions"><a class="open" href="https://imgs.rednet.cn/data/24/IMAGE_TENANT_LIB/IMAGE/779/2026/6/9/be0e71baa78b46a28838b1b40ef4aa81.png" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hn.rednet.cn/m/content/646040/91/15988938.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B10" data-keys="recent pics" data-info="高考落幕现场组图 红网 地下停车场 地库 车库 地下 B1 校门 正门">
+<div class="ident"><a class="id" href="#B10">B10</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>校门西侧的茶铺</h3><p>看转角圆招牌、栏杆、空调格栅和低层店面的进深。</p><div class="meta"><span class="when">2026-06-09 现场</span><span>红网</span><span>发布 <time datetime="2026-06-10">2026-06-10</time></span></div></div>
+<div class="actions"><a class="open" href="https://imgs.rednet.cn/data/24/IMAGE_TENANT_LIB/IMAGE/779/2026/6/9/76bf5b1677e54620a98867a6093b7cd0.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hn.rednet.cn/m/content/646040/91/15988938.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B11" data-keys="recent pics" data-info="长郡中学专题 华人头条 地下停车场 地库 车库 地下 B1">
+<div class="ident"><a class="id" href="#B11">B11</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>门前黄网格和内侧雨棚</h3><p>黄色斜格延伸到石球一带。两侧有深灰雨棚，门上挂着红灯笼。专题发布于 11 月，照片可能拍得更早。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>华人头条</span><span>发布 <time datetime="2026-11-26">2026-11-26</time></span></div></div>
+<div class="actions"><a class="open" href="https://picture01.52hrttpic.com/image/infoImage/202611/22/gf87f25179f7b4c72aee19847f1d5559c.jpeg?1080x810" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.52hrtt.com/fj/n/w/info/G1795075017271" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B12" data-keys="pics" data-info="长沙市长郡中学办学介绍 长沙晚报 地下停车场 地库 车库 地下 B1">
+<div class="ident"><a class="id" href="#B12">B12</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>正对大门的广角全貌</h3><p>两侧石柱、横梁和门顶旗帜拍得较全。可对照两根内柱的高度和中间开口宽度。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-06-18">2025-06-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_2_2025/2025/06/18/document_news/sub_107/106859/20250618/document_news_content_685198729db53.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/106859/20250627/932263.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B13" data-keys="pics" data-info="考点外的登仁桥巷和学院街 长沙晚报 地下停车场 地库 车库 地下 B1 校门 正门">
+<div class="ident"><a class="id" href="#B13">B13</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从校门向下坡回望</h3><p>沿街往南看，店铺当时因高考关门。用道路走向作对照，招牌以较新画面为准。</p><div class="meta"><span class="when">2023 年 6 月考期</span><span>长沙晚报</span><span>发布 <time datetime="2023-06-07">2023-06-07</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_2_2023/2023/06/07/contribution/sub_104/103200/20230607/material_648079fa93c9b_compress1.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20230607/817458.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="B14" data-keys="recent vid estimate" data-info=" 拾光创影 · 光厂 地下停车场 地库 车库 地下 B1 校门 正门 航拍 无人机 视频">
+<div class="ident"><a class="id" href="#B14">B14</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>从上坡路到门前 · 00:30–00:50、02:33</h3><p>正门外有黄网格，主斑马线在网格南端以外，岔路上另有一组近乎垂直的白条。门口可见红白隔离杆，这几个镜头里门楣顶未见旗帜。</p><p class="estimate"><b>复原说明</b>根据 <a href="#A01" data-jump>A01</a> 估算，主横道中心距黄网格北缘约 13 至 14 米。坡度、减速带位置与雨棚挑出宽度按照片估计。</p><div class="meta"><span class="when">2026 年创作，拍摄日未注明</span><span>拾光创影 · 光厂</span><span>发布 <time datetime="2026-08-29">2026-08-29</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.vjshi.com/watch/45466095.html" target="_blank" rel="noopener noreferrer">看预览</a></div></article>
+<article id="B15" data-keys="recent vid" data-info=" 湖南日报 · 新湖南 地下停车场 地库 车库 地下 B1">
+<div class="ident"><a class="id" href="#B15">B15</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>门洞内侧 · 00:00–00:05</h3><p>开头可辨灰石门楣、门柱楹联、木格栅和门内雨棚。结合 <a href="#B07" data-jump>B07</a>、<a href="#B09" data-jump>B09</a> 可看清门面装饰和通道顶棚之间的进深。</p><div class="meta"><span class="when">校内短片，拍摄日未注明</span><span>湖南日报 · 新湖南</span><span>发布 <time datetime="2026-06-03">2026-06-03</time></span></div></div>
+<div class="actions"><a class="open" href="https://m.voc.com.cn/xhn/news/202606/32815685.html" target="_blank" rel="noopener noreferrer">看视频</a></div></article>
+</section>
+<section id="avenue"><div class="sec"><span class="num">C</span><h2>院士路、觉园与敏园</h2><span class="qty">16 条</span></div><p class="guide">沿院士路向北，路面仍在抬升。朝西看二教的墙面字牌，再到一、二教之间的觉园和三、四教之间的敏园比较题名石。两座庭院的地面照片相隔约十年。</p>
+<article id="C01" data-keys="pics" data-info="校庆校友联络员大会 长郡中学 · 凤凰湖南">
+<div class="ident"><a class="id" href="#C01">C01</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>向北看院士路</h3><p>顺着行道树望向坡顶。看路面纵深、树冠遮蔽、两侧人行空间和视线尽头的大屏。</p><div class="meta"><span class="when">2024-07-14 活动</span><span>长郡中学 · 凤凰湖南</span><span>发布 <time datetime="2024-07-15">2024-07-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://x0.ifengimg.com/ucms/2024_29/F6392C7E2FA53B25959E95E8DF9A2EEBC3749102_size152_w1080_h720.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.ifeng.com/c/8bElptL0FVM" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C02" data-keys="pics" data-info="校庆校友联络员大会 长郡中学 · 凤凰湖南">
+<div class="ident"><a class="id" href="#C02">C02</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>东侧展窗与树池</h3><p>从路中往操场方向看，右侧有红棕色展窗、浅色石槽和矮地被。对照橱窗与车行道之间的距离。</p><div class="meta"><span class="when">2024-07-14 活动</span><span>长郡中学 · 凤凰湖南</span><span>发布 <time datetime="2024-07-15">2024-07-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://x0.ifengimg.com/ucms/2024_29/FA05435DB2418E0560E6DC7AA1F6E213A4660890_size145_w1080_h720.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.ifeng.com/c/8bElptL0FVM" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C03" data-keys="pics" data-info="校庆校友联络员大会 长郡中学 · 凤凰湖南">
+<div class="ident"><a class="id" href="#C03">C03</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>门内回望入口</h3><p>入口内侧可辨蓝灰色栏杆、排水沟与道路边界。</p><div class="meta"><span class="when">2024-07-14 活动</span><span>长郡中学 · 凤凰湖南</span><span>发布 <time datetime="2024-07-15">2024-07-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://x0.ifengimg.com/ucms/2024_29/B74E98FB67EBDE3FEDA039AB6CA5D247829FFF84_size184_w1080_h719.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.ifeng.com/c/8bElptL0FVM" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C04" data-keys="pics" data-info="长沙市长郡中学办学介绍 长沙晚报 校门 正门">
+<div class="ident"><a class="id" href="#C04">C04</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>低机位向南回看校门</h3><p>白漆树干、黄线和地面落叶在前景。右侧植被后可见两层浅色墙面和深色块牌，近地处的灰白横缝较疏。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-06-18">2025-06-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_2_2025/2025/06/18/document_news/sub_107/106859/20250618/document_news_content_685199a6cfe43.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/106859/20250627/932263.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C05" data-keys="pics" data-info="院士重返母校 长沙晚报 · 红网">
+<div class="ident"><a class="id" href="#C05">C05</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>铜像和基座近看</h3><p>用旁边站立的人作比例参照。报道还记载了主路略带坡度和两侧共 14 座院士铜像。</p><div class="meta"><span class="when">2024-09-23 活动</span><span>长沙晚报 · 红网</span><span>发布 <time datetime="2024-09-26">2024-09-26</time></span></div></div>
+<div class="actions"><a class="open" href="https://img.rednet.cn/2024/09-26/8b00ab48-c361-45af-92ee-0cd574d86248.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://edu.rednet.cn/m/content/646843/60/14307248.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C06" data-keys="pics" data-info="参观长郡中学校史馆 抗日战争纪念网 二教 笃实楼">
+<div class="ident"><a class="id" href="#C06">C06</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>树冠下的主路纵深</h3><p>两侧可见蓝白标语、红色步道、路面漆线和排水口。左缘二教字牌下排的「为」字靠近转角，底部紧贴浅灰台基。</p><div class="meta"><span class="when">参访照片，拍摄日未注明</span><span>抗日战争纪念网</span><span>发布 <time datetime="2022-02-15">2022-02-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.krzzjn.com/uploadfile/2022/0215/20220215094956793.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.krzzjn.com/show-1172-119066.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C07" data-keys="pics" data-info="参观长郡中学校史馆 抗日战争纪念网">
+<div class="ident"><a class="id" href="#C07">C07</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>三峡基石</h3><p>灰石上竖刻红色「基石」二字，黑色梯形底座正面有多行金字。前景为修剪过的矮篱，后面是蓝场地。</p><div class="meta"><span class="when">参访照片，拍摄日未注明</span><span>抗日战争纪念网</span><span>发布 <time datetime="2022-02-15">2022-02-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.krzzjn.com/uploadfile/2022/0215/20220215095009123.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.krzzjn.com/show-1172-119066.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C08" data-keys="pics" data-info="参观长郡中学校史馆 抗日战争纪念网">
+<div class="ident"><a class="id" href="#C08">C08</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>英烈碑</h3><p>灰色石片高低错落，中间偏左有华表浮雕，右后方能看见长沙国金中心。可结合基石照片辨认两座碑的朝向。</p><div class="meta"><span class="when">参访照片，拍摄日未注明</span><span>抗日战争纪念网</span><span>发布 <time datetime="2022-02-15">2022-02-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.krzzjn.com/uploadfile/2022/0215/20220215095015824.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.krzzjn.com/show-1172-119066.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C09" data-keys="pics estimate" data-info="长沙市长郡中学办学介绍 长沙晚报 觉园 覺園">
+<div class="ident"><a class="id" href="#C09">C09</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>觉园 · 题名石正面</h3><p>「覺園」二字刻在浅褐色叠石上，左侧密竹，右后有一段带苔痕的浅墙。前方是细叶地被和灌木。</p><p class="estimate"><b>复原说明</b>石块背面、竹丛分布和绕石通行所需的石板路宽度按画面补足。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-06-18">2025-06-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_2_2025/2025/06/18/document_news/sub_107/106859/20250618/document_news_content_685198bcb2d60.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/106859/20250627/932263.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C10" data-keys="pics estimate" data-info=" 贵阳师生赴长沙参访记录 二教 笃实楼">
+<div class="ident"><a class="id" href="#C10">C10</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>朝南看二教东墙的独立字牌</h3><p>右图上排为「爱生活」「善求知」，下排能读到「忧天下」「有作」，末字在画外。每字单独一块深色底牌，浅绿行书，前方有院士像和红色铺地。</p><p class="estimate"><b>复原说明</b>楼号据现场辨认。结合 <a href="#C06" data-jump>C06</a> 估读，下排向北错开约一字。牌宽和离地高度由透视估计。</p><div class="meta"><span class="when">2023-06-30 参访</span><span>贵阳师生赴长沙参访记录</span><span>发布 <time datetime="2023-07-01">2023-07-01</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.gymzzx.cn/download/ueditor/image/20250609/6388507904373325114010332.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.gymzzx.cn/?c=16&amp;m=764" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C11" data-keys="pics" data-info=" 新湖南 二教 笃实楼 校门 正门">
+<div class="ident"><a class="id" href="#C11">C11</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从校门外向北看二教字牌与雨廊</h3><p>从门洞左侧看向雨廊尽头，两排深色字牌上下错开。左侧可见分段的灰色上墙、浅色下墙和北端树木。可与 <a href="#C04" data-jump>C04</a> 的反向视角对照。</p><div class="meta"><span class="when">2024-10-26 校庆</span><span>新湖南</span><span>发布 <time datetime="2024-10-26">2024-10-26</time></span></div></div>
+<div class="actions"><a class="open" href="https://img2.voc.com.cn/9/2024/10/26/19237173645917233dd31dad5f90f26a106b24091729936998577.jpeg?pid=18217632" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.hunantoday.cn/news/xhn/202410/20902067.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C12" data-keys="text" data-info="长沙市长郡中学办学介绍 长沙晚报 二教 笃实楼 科学馆 求真楼 校训 朴实沉毅">
+<div class="ident"><a class="id" href="#C12">C12</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>二教字牌 · 完整的育人目标</h3><p>学校介绍将「爱生活、善求知、忧天下、有作为」列为育人目标。与 <a href="#C06" data-jump>C06</a>、<a href="#C10" data-jump>C10</a> 合读可补齐照片缺字。求真楼的「朴实沉毅」是校训，见 <a href="#F01" data-jump>F01</a>。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-06-18">2025-06-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/h/106859/20250627/932263.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="C13" data-keys="text estimate" data-info=" 湖南文明网 二教 笃实楼 四教 弘毅楼 觉园 覺園 敏园 敏園">
+<div class="ident"><a class="id" href="#C13">C13</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>两座内院的名字</h3><p>校园介绍同时提到觉园和敏园。示意图 <a href="#A02" data-jump>A02</a> 能看见两座内院，但图上没有标出园名。</p><p class="estimate"><b>复原说明</b>结合题名石实拍与现场辨认，觉园在一、二教之间，敏园在三、四教之间。</p><div class="meta"><span class="when">校园介绍</span><span>湖南文明网</span><span>发布 <time datetime="2018-02-01">2018-02-01</time></span></div></div>
+<div class="actions"><a class="open" href="https://hun.wenming.cn/wcnr/201802/t20180201_4579585.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="C14" data-keys="pics estimate" data-info=" 长郡中学 · 春景图文存档 觉园 覺園">
+<div class="ident"><a class="id" href="#C14">C14</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>觉园 · 春季侧面</h3><p>浅褐色题名石旁有竹枝和粉色花朵，与 <a href="#C09" data-jump>C09</a> 正面照对照可辨石面倾角和竹丛的前后关系。</p><p class="estimate"><b>复原说明</b>季节和修剪都会改变枝叶密度。</p><div class="meta"><span class="when">2019 年 4 月校方图文</span><span>长郡中学 · 春景图文存档</span></div></div>
+<div class="actions"><a class="open" href="https://mmbiz.qpic.cn/mmbiz_jpg/6s8iaAmP90bIW5099r64nQMkQROyXLNfBjHItpS2jFwkuOREsr8BmXGAB510foYo68crDBXYrpsjKU3LbDOPgKg/640?wx_fmt=jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://freewechat.com/a/MzA3NTQ0NDIzOA==/2650253069/1" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C15" data-keys="pics estimate" data-info=" 长沙中考网 敏园 敏園">
+<div class="ident"><a class="id" href="#C15">C15</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>敏园 · 题名石与带状雕塑</h3><p>浅灰石上红字斜排。左侧是教室窗，右边为弧形廊道，后方可见银白色带状雕塑。</p><p class="estimate"><b>复原说明</b>照片拍摄较早，石位是否变化仍待近照核对。雕塑背面、花木间距和步道宽度按画面推算。</p><div class="meta"><span class="when">旧照，拍摄日未注明</span><span>长沙中考网</span><span>发布 <time datetime="2015-12-01">2015-12-01</time></span></div></div>
+<div class="actions"><a class="open" href="https://files.eduuu.com/img/2015/12/01/174234_565d6b8a34adf.png" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cs.zhongkao.com/e/20151201/565d6c5919868.shtml" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="C16" data-keys="pics estimate" data-info="长郡中学大课间 长沙晚报 二教 笃实楼 外廊 走廊">
+<div class="ident"><a class="id" href="#C16">C16</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>短石阶、蓝柱与花池</h3><p>三阶石梯通到一楼外廊。两级浅色贴砖花池内有铁树和修剪过的乔木，廊内可见「静」字。报道未标楼号。</p><p class="estimate"><b>复原说明</b>二教北外廊经短阶、花圃和树木通往篮球场的顺序据现场回忆。级数与花圃形状参考本校这处做法。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-02-18">2025-02-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://icms.icswb.com/upload/site_14_2025/2025/02/18/contribution/sub_104/103200/20250218/2f29085b316a22dd019a07977434890cwatermark67b411aa55d2e.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/100104/20250218/913267.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+</section>
+<section id="class"><div class="sec"><span class="num">D</span><h2>一至四教、走廊与洗手间</h2><span class="qty">28 条</span></div><p class="guide">一教为抱朴楼，二教为笃实楼，三教为沉勇楼，四教为弘毅楼。先查有明确楼号的记录。其余照片只用来观察窗框、栏板、桌椅和照明等局部构造。</p>
+<article id="D01" data-keys="pics inside" data-info="赴长郡中学观摩课堂 桂电中学 外廊 走廊 校训 朴实沉毅">
+<div class="ident"><a class="id" href="#D01">D01</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>教室后排正对黑板</h3><p>从中间过道对准前墙。上方有蓝字校训、国旗和挂钟，屏幕两侧是绿板。左侧采光，右侧临走廊，座椅为蓝色靠背。</p><div class="meta"><span class="when">2024-11-29 观摩</span><span>桂电中学</span><span>发布 <time datetime="2024-12-02">2024-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.guet.edu.cn/_upload/article/images/bf/72/65b7dab947ae84b2529ccfef21dc/a76a1180-04c6-44ca-87ec-67b8baf15969.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.guet.edu.cn/glgdzx/2024/1202/c1608a131105/page.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D02" data-keys="pics inside" data-info="赴长郡中学观摩课堂 桂电中学">
+<div class="ident"><a class="id" href="#D02">D02</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>后排靠窗角斜看前墙</h3><p>方形顶灯和吊扇交替排列，侧窗有卷帘，后排留了放书袋、杂物和清扫工具的空间。</p><div class="meta"><span class="when">2024-11-29 观摩</span><span>桂电中学</span><span>发布 <time datetime="2024-12-02">2024-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.guet.edu.cn/_upload/article/images/bf/72/65b7dab947ae84b2529ccfef21dc/37ab06d4-0d25-4ef8-ada0-ba03726e8f36.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.guet.edu.cn/glgdzx/2024/1202/c1608a131105/page.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D03" data-keys="pics inside" data-info="赴长郡中学观摩课堂 桂电中学">
+<div class="ident"><a class="id" href="#D03">D03</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从座位看讲台</h3><p>看长条灯、黑板两侧的音箱、白色横梁、显示屏上缘与挂钟的间距。</p><div class="meta"><span class="when">2024-11-29 观摩</span><span>桂电中学</span><span>发布 <time datetime="2024-12-02">2024-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.guet.edu.cn/_upload/article/images/bf/72/65b7dab947ae84b2529ccfef21dc/5dd66aeb-990c-4924-9904-34b97dbc93c5.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.guet.edu.cn/glgdzx/2024/1202/c1608a131105/page.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D04" data-keys="pics inside" data-info="赴长郡中学观摩课堂 桂电中学">
+<div class="ident"><a class="id" href="#D04">D04</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>另一间教室的侧窗</h3><p>大窗、深色窗框、吊灯与风扇同框。可以比较木色桌椅、靠窗书架和蓝色椅背教室的差异。</p><div class="meta"><span class="when">2024-11-29 观摩</span><span>桂电中学</span><span>发布 <time datetime="2024-12-02">2024-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.guet.edu.cn/_upload/article/images/bf/72/65b7dab947ae84b2529ccfef21dc/db7215b9-c045-4a41-8ba6-2d3a48f18ddd.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.guet.edu.cn/glgdzx/2024/1202/c1608a131105/page.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D05" data-keys="pics inside" data-info="赴长郡中学观摩课堂 桂电中学">
+<div class="ident"><a class="id" href="#D05">D05</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>前墙设备特写</h3><p>看绿板下沿、屏幕边框和黑色悬挂设备。与其他课堂对照，能区分固定设施和特定教室的配置。</p><div class="meta"><span class="when">2024-11-29 观摩</span><span>桂电中学</span><span>发布 <time datetime="2024-12-02">2024-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.guet.edu.cn/_upload/article/images/bf/72/65b7dab947ae84b2529ccfef21dc/7583f979-c125-4dc9-95ac-5e87c941d908.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.guet.edu.cn/glgdzx/2024/1202/c1608a131105/page.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D06" data-keys="pics inside" data-info="建校 120 周年 长沙晚报 · 新浪湖南 校训 朴实沉毅">
+<div class="ident"><a class="id" href="#D06">D06</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>校庆时的教室正面</h3><p>讲台上方的校训、挂钟与两侧音箱清楚可见。黑板欢迎词和桌面的纪念袋属于校庆布置。</p><div class="meta"><span class="when">2024-10-26 校庆</span><span>长沙晚报 · 新浪湖南</span><span>发布 <time datetime="2024-10-28">2024-10-28</time></span></div></div>
+<div class="actions"><a class="open" href="https://n.sinaimg.cn/hunan/transform/116/w550h366/20241028/5930-83308608e934d7195490e45b32ef0bea.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.sina.cn/news/2024-10-28/detail-incucfhv9480634.d.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D07" data-keys="pics inside" data-info="长郡教学开放日 长沙晚报 外廊 走廊">
+<div class="ident"><a class="id" href="#D07">D07</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>综合教室③门外</h3><p>从走廊向内看，门牌为蓝底白字，木色门框，前方是大空间。看这里时留意与普通班教室的差别。</p><div class="meta"><span class="when">2023 年 11 月开放日</span><span>长沙晚报</span><span>发布 <time datetime="2023-11-27">2023-11-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2023/2023/11/27/contribution/sub_104/103200/20231127/43109025423140b18601f2b7394152d1watermark1656457566aabb.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20231127/842520.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D08" data-keys="pics inside" data-info="长郡教学开放日 长沙晚报">
+<div class="ident"><a class="id" href="#D08">D08</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>阶梯式大教室后方</h3><p>看木饰面方柱、条形吊顶、矩形灯和侧面辅助显示器。报道没有标这间教室的所在楼层。</p><div class="meta"><span class="when">2023 年 11 月开放日</span><span>长沙晚报</span><span>发布 <time datetime="2023-11-27">2023-11-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2023/2023/11/27/contribution/sub_104/103200/20231127/26a32e94fa975cc1da0cdf14ee0c6175watermark1656456fa97c05.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20231127/842520.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D09" data-keys="pics inside" data-info="长郡教学开放日 长沙晚报">
+<div class="ident"><a class="id" href="#D09">D09</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>黑板侧边与卷帘</h3><p>侧视角能看清绿板轨道与内嵌屏幕的高差。靠窗一侧有橙棕色护墙，浅色卷帘上印有校名。</p><div class="meta"><span class="when">2023 年 11 月开放日</span><span>长沙晚报</span><span>发布 <time datetime="2023-11-27">2023-11-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2023/2023/11/27/contribution/sub_104/103200/20231127/7f1887e63e518341d07d8de5db1e1d38watermark16564571c99642.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20231127/842520.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D10" data-keys="pics inside estimate" data-info="高三晚自习组图 长沙晚报 四教 弘毅楼 外廊 走廊">
+<div class="ident"><a class="id" href="#D10">D10</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>四教 · 答疑桌旧照</h3><p>教室窗前放着桌椅，适合与校庆蓝柱走廊对照。楼号依据现场辨认，原报道只注明学校。</p><p class="estimate"><b>复原说明</b>柱面和栏杆有年代差异。此处旧样仅作四教历史对照。</p><div class="meta"><span class="when">2022-05-30 晚</span><span>长沙晚报</span><span>发布 <time datetime="2022-05-31">2022-05-31</time></span></div></div>
+<div class="actions"><a class="open" href="https://hbj.icswb.com/upload/site_14/2022/05/30/contribution/sub_105/104999/20220530/content_6294e43be7b3c_compress1_watermark1.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hbj.icswb.com/h/160/20220531/764831.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D11" data-keys="pics inside" data-info="高三晚自习组图 长沙晚报">
+<div class="ident"><a class="id" href="#D11">D11</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>粉笔字与讲桌边缘</h3><p>正对小方格绿板及银色边框。木质讲桌上放有粉笔盒和板擦。</p><div class="meta"><span class="when">2022-05-30 晚</span><span>长沙晚报</span><span>发布 <time datetime="2022-05-31">2022-05-31</time></span></div></div>
+<div class="actions"><a class="open" href="https://hbj.icswb.com/upload/site_14/2022/05/30/contribution/sub_105/104999/20220530/content_6294e43e869eb_compress1_watermark1.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hbj.icswb.com/h/160/20220531/764831.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D12" data-keys="pics inside" data-info="高三晚自习组图 长沙晚报">
+<div class="ident"><a class="id" href="#D12">D12</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>晚自习侧面</h3><p>看桌面教材、木色椅背开槽、书袋、印字卷帘和深蓝夏季校服。</p><div class="meta"><span class="when">2022-05-30 晚</span><span>长沙晚报</span><span>发布 <time datetime="2022-05-31">2022-05-31</time></span></div></div>
+<div class="actions"><a class="open" href="https://hbj.icswb.com/upload/site_14/2022/05/30/contribution/sub_105/104999/20220530/content_6294e442677a9_compress1_watermark1.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hbj.icswb.com/h/160/20220531/764831.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D13" data-keys="text inside estimate" data-info=" 长郡中学 · 新生须知 一教 抱朴楼">
+<div class="ident"><a class="id" href="#D13">D13</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>一教 · 一楼大厅</h3><p>新生须知将领取录取通知书的地点写为一教一楼大厅。</p><p class="estimate"><b>复原说明</b>只能确认当时的活动地点。大厅进深、前台与通向教室的门位按游戏需要布置。</p><div class="meta"><span class="when">2024 年新生须知</span><span>长郡中学 · 新生须知</span><span>发布 <time datetime="2024-07-24">2024-07-24</time></span></div></div>
+<div class="actions"><a class="open" href="https://guoji.114study.com/school/cjzx/news/23168/" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="D14" data-keys="pics inside estimate" data-info=" 湖南师范大学历史文化学院 一教 抱朴楼">
+<div class="ident"><a class="id" href="#D14">D14</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>抱朴楼 102 室 · 讲台正面</h3><p>研讨报道给出房间号。前方可见分列两侧的绿板、国旗、墙面文字、音箱和木质座板。</p><p class="estimate"><b>复原说明</b>桌椅为研讨活动重新排列，日常座位行数按教室尺度推算。</p><div class="meta"><span class="when">2022-09-14 研讨</span><span>湖南师范大学历史文化学院</span><span>发布 <time datetime="2022-09-15">2022-09-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://ls.hunnu.edu.cn/__local/A/4B/52/89252C61957A70FACE5621B0CBC_FE4423E9_1FE0A.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://ls.hunnu.edu.cn/info/1031/5111.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D15" data-keys="pics inside estimate" data-info=" 湖南师范大学历史文化学院 一教 抱朴楼">
+<div class="ident"><a class="id" href="#D15">D15</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>抱朴楼 · 教室侧后方</h3><p>入校活动照片可见深色窗框、两侧玻璃、条形灯和木质讲台。</p><p class="estimate"><b>复原说明</b>报道给出了楼名，未确定是否与 <a href="#D14" data-jump>D14</a> 为同一间。</p><div class="meta"><span class="when">2025-09-26 入校活动</span><span>湖南师范大学历史文化学院</span><span>发布 <time datetime="2025-09-27">2025-09-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://ls.hunnu.edu.cn/__local/8/7B/D7/851A0719078F04DCE009158AEA7_A5AFBCB1_3F173.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://ls.hunnu.edu.cn/info/1077/7133.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D16" data-keys="map inside estimate" data-info="高一新生分班结果查询 长郡中学 · 长沙新东方 二教 笃实楼">
+<div class="ident"><a class="id" href="#D16">D16</a><span class="kind k-1">示意图</span></div>
+<div class="view"><h3>笃实楼 · 二教的临时教室安排</h3><p>图中一楼连续标出三间教室，二楼有一间教室，旁边标有办公室。</p><p class="estimate"><b>复原说明</b>留白处的用途不详，不能据此推算整栋楼的房间数。</p><div class="meta"><span class="when">2020 年 8 月教室安排</span><span>长郡中学 · 长沙新东方</span><span>发布 <time datetime="2020-08-21">2020-08-21</time></span></div></div>
+<div class="actions"><a class="open" href="https://file.xdf.cn/uploads/200821/1248_200821094622jx8WuIw2yOCXat3A.jpg" target="_blank" rel="noopener noreferrer">看图</a><a class="source" href="https://cs.xdf.cn/zk/xgy/202008/218598396.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D17" data-keys="map inside estimate" data-info="高一新生分班结果查询 长郡中学 · 长沙新东方 三教 沉勇楼">
+<div class="ident"><a class="id" href="#D17">D17</a><span class="kind k-1">示意图</span></div>
+<div class="view"><h3>沉勇楼 · 三教的六层分布</h3><p>分层图由一楼列至六楼，每层从西到东分四格，三楼和五楼西端标有办公室。</p><p class="estimate"><b>复原说明</b>线框表示分配关系。教室开间、楼梯进深与现有办公室范围按比例补绘。</p><div class="meta"><span class="when">2020 年 8 月教室安排</span><span>长郡中学 · 长沙新东方</span><span>发布 <time datetime="2020-08-21">2020-08-21</time></span></div></div>
+<div class="actions"><a class="open" href="https://file.xdf.cn/uploads/200821/1248_200821094621oQtCrTMDR71Tn3We.jpg" target="_blank" rel="noopener noreferrer">看图</a><a class="source" href="https://cs.xdf.cn/zk/xgy/202008/218598396.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D18" data-keys="text inside estimate" data-info=" 自主选拔在线 二教 笃实楼 三教 沉勇楼">
+<div class="ident"><a class="id" href="#D18">D18</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>三教与二教 · 近期考室数量</h3><p>新生测试使用沉勇楼一至六楼的 21 间考室，以及笃实楼二、三楼合计 5 间考室。</p><p class="estimate"><b>复原说明</b>记录可核对使用楼层，考室数仅指当次考试。</p><div class="meta"><span class="when">2025 年新生考试</span><span>自主选拔在线</span><span>发布 <time datetime="2025-08-18">2025-08-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.zizzs.com/gk/gaokao/206315.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="D19" data-keys="pics inside estimate" data-info=" 湖南名人网 · 漫游长沙 二教 笃实楼 四教 弘毅楼 外廊 走廊">
+<div class="ident"><a class="id" href="#D19">D19</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>四教 · 百廿校庆当天的蓝柱走廊</h3><p>外侧天蓝粗圆柱、米黄实体半墙和深灰石压顶。横梁间装圆盘灯，教室侧有线槽、答疑桌和亮面墙裙。粉红水磨石有灰绿边带，尽头是深框大窗。</p><p class="estimate"><b>复原说明</b>校庆原稿只写教学楼。楼号据现场辨认为四教，不能拿这张照片确定一、二教的柱色和栏板。</p><div class="meta"><span class="when">2024-10-26 校庆</span><span>湖南名人网 · 漫游长沙</span><span>发布 <time datetime="2024-11-13">2024-11-13</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.hunanmingren.com/uploads/20241113/23325960a45efb501211e6491b902569.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.hunanmingren.com/details/971.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D20" data-keys="pics inside estimate" data-info=" 湖南名人网 · 漫游长沙">
+<div class="ident"><a class="id" href="#D20">D20</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>校庆时的教室 · 侧窗和课桌</h3><p>同篇图文中的教室有木质桌椅、蓝色书立、深色窗框和成排吊装条形灯，前墙是绿板与中间的屏幕。</p><p class="estimate"><b>复原说明</b>原稿未逐图标班号，与前一张是否相邻仍待核对。</p><div class="meta"><span class="when">2024-10-26 校庆</span><span>湖南名人网 · 漫游长沙</span><span>发布 <time datetime="2024-11-13">2024-11-13</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.hunanmingren.com/uploads/20241113/23325941fb9af0f16cfd63ac4e302767.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.hunanmingren.com/details/971.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D21" data-keys="recent pics inside estimate" data-info=" 长沙晚报 外廊 走廊">
+<div class="ident"><a class="id" href="#D21">D21</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>高三外廊 · 立管和答疑桌</h3><p>蓝圆柱外侧有窄立管，窗下是浅色瓷砖墙裙，金属包边的深色窗前靠着桌椅。米白、棕红方格地面与 <a href="#D19" data-jump>D19</a> 有差别。</p><p class="estimate"><b>复原说明</b>只知道是高三走廊，未标楼号。</p><div class="meta"><span class="when">报道配图，拍摄日未注明</span><span>长沙晚报</span><span>发布 <time datetime="2026-11-13">2026-11-13</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2026/2026/11/10/contribution/sub_106/105584/20261110/babf3356e6d284850b7e7466eec09a69watermark6af6d09e4c35a.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20261113/1004037.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D22" data-keys="recent pics inside estimate" data-info=" 长沙晚报">
+<div class="ident"><a class="id" href="#D22">D22</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>高三课堂 · 从座位看向讲台</h3><p>与 <a href="#D21" data-jump>D21</a> 同组，室内可辨木质讲台、蓝色塑料椅背和绿板。可与 <a href="#D01" data-jump>D01</a> 至 <a href="#D05" data-jump>D05</a> 比较不同教室的设备。</p><p class="estimate"><b>复原说明</b>墙面布置和桌距因班级而异。</p><div class="meta"><span class="when">报道配图，拍摄日未注明</span><span>长沙晚报</span><span>发布 <time datetime="2026-11-13">2026-11-13</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2026/2026/11/10/contribution/sub_106/105584/20261110/15edb38f206086c4087fc0b664254ea6watermark6af6d06dae3d6.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20261113/1004037.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D23" data-keys="pics inside estimate" data-info=" 长沙晚报">
+<div class="ident"><a class="id" href="#D23">D23</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>高一课堂 · 卷帘与书篮</h3><p>窗边卷帘印有浅色文字，角落有窄书柜。蓝色桌面下挂着钢丝书篮，座面为木色，地面有粉红石粒和灰绿边带。</p><p class="estimate"><b>复原说明</b>模拟招聘活动的面试桌和海报为临时布置。</p><div class="meta"><span class="when">2024-05-21 模拟招聘</span><span>长沙晚报</span><span>发布 <time datetime="2024-05-23">2024-05-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_2_2024/2024/05/23/contribution/sub_104/103200/20240523/ddc9714ff34b7c255b68decadcad79e1compress1664f128e36627.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20240523/871750.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D24" data-keys="pics inside estimate" data-info=" 长沙晚报 外廊 走廊">
+<div class="ident"><a class="id" href="#D24">D24</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>高一走廊 · 窗框和墙裙</h3><p>窗框深蓝，墙面上白下浅黄，亮面贴砖接缝清楚，顶部有白色线管。与 <a href="#D23" data-jump>D23</a> 对照可见门窗内外包边的处理。</p><p class="estimate"><b>复原说明</b>活动报道给出年级，未逐张标明楼栋。</p><div class="meta"><span class="when">2024-05-21 模拟招聘</span><span>长沙晚报</span><span>发布 <time datetime="2024-05-23">2024-05-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_2_2024/2024/05/23/contribution/sub_104/103200/20240523/3794bef9ce74e472e9eee4353b61bde3compress1664f126821f75.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20240523/871750.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D25" data-keys="pics inside estimate" data-info=" 华中师范大学外国语学院">
+<div class="ident"><a class="id" href="#D25">D25</a><span class="kind k-0">组图</span></div>
+<div class="view"><h3>从讲台看后墙、廊窗和后门</h3><p>看正文后段在长沙实习的课堂照片。廊窗与后门之间挂竖版标语，后墙有软木色公告板、红色证书与分类回收箱。</p><p class="estimate"><b>复原说明</b>正文涉及多个地点和年级，首图拍于外地。这里只参考长郡课堂的内饰。</p><div class="meta"><span class="when">教学实习，拍摄日未注明</span><span>华中师范大学外国语学院</span><span>发布 <time datetime="2024-11-20">2024-11-20</time></span></div></div>
+<div class="actions"><a class="open" href="https://wy.ccnu.edu.cn/info/1358/12288.htm" target="_blank" rel="noopener noreferrer">看组图</a></div></article>
+<article id="D26" data-keys="pics inside estimate" data-info=" 湖南国际频道 · 人民号 外廊 走廊">
+<div class="ident"><a class="id" href="#D26">D26</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>旧走廊 · 白色条砖与扶手</h3><p>纪录片剧照中圆柱贴白色条砖，栏板压顶上有单道金属扶手，答疑桌靠教室窗。</p><p class="estimate"><b>复原说明</b>用于比较不同时期的廊道构造，照片未标楼号。</p><div class="meta"><span class="when">2021 年 7 月纪录片剧照</span><span>湖南国际频道 · 人民号</span></div></div>
+<div class="actions"><a class="open" href="https://rmrbcmsonline.peopleapp.com/upload/zw/bjh_image/1626347961_3f87cb9dbaa67d1de8f456536a5a92e1.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.peopleapp.com/rmharticle/30023219881" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="D27" data-keys="map text inside estimate" data-info="高一新生入学知识能力测试安排 长郡中学 · 新生通知 一教 抱朴楼 二教 笃实楼 三教 沉勇楼 四教 弘毅楼 厕所 洗手间 卫生间 科学馆 求真楼">
+<div class="ident"><a class="id" href="#D27">D27</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>洗手间 · 两组教学楼的西端和科学馆附近</h3><p>新生通知附图 <a href="#A02" data-jump>A02</a>、<a href="#A03" data-jump>A03</a> 用「厕所」标出三处。一教与二教、三教与四教各有一处，均位于西端南北向连接段。第三处位于科学馆西北、保管室南、木工房东。</p><p class="estimate"><b>复原说明</b>两张图沿用同一底图。楼层分配、门位、隔间、洁具和男女分区均为游戏推演。</p><div class="meta"><span class="when">制图年未注明</span><span>长郡中学 · 新生通知</span><span>发布 <time datetime="2024-08-12">2024-08-12</time></span></div></div>
+<div class="actions"><a class="open" href="https://guoji.114study.com/school/cjzx/news/23266/" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="D28" data-keys="pics inside estimate" data-info=" 长沙晚报">
+<div class="ident"><a class="id" href="#D28">D28</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>高一课堂 · 门扇与气窗</h3><p>画面后方有朝里开的浅色门扇、深色门框和竖条配菱形的气窗。右墙可见亮面墙裙及两块并排的墙牌。</p><p class="estimate"><b>复原说明</b>学校各栋楼的门扇样式可能不同。</p><div class="meta"><span class="when">2024-05-21 模拟招聘</span><span>长沙晚报</span><span>发布 <time datetime="2024-05-23">2024-05-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_2_2024/2024/05/23/contribution/sub_104/103200/20240523/12ce5a660ec22a801bca2a314840bf89compress1664f129dad5d0.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20240523/871750.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+</section>
+<section id="pond"><div class="sec"><span class="num">E</span><h2>老校门、澄池与韩玄墓</h2><span class="qty">12 条</span></div><p class="guide">站在科学馆前坪的老校门向西看。木桥向北对着求真楼，南岸是弘毅楼。把桥头和亭侧视角对应起来，能看清两岸一楼不同的窗洞和门厅。</p>
+<article id="E01" data-keys="pics" data-info="长沙市长郡中学办学介绍 长沙晚报 校门 正门">
+<div class="ident"><a class="id" href="#E01">E01</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>老校门前坪向西</h3><p>从东侧靠近长沙府中学堂老门，比较门洞、两侧楼体和背后的垂柳。与正门和登仁桥巷的照片分开看。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-06-18">2025-06-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_2_2025/2025/06/18/document_news/sub_107/106859/20250618/document_news_content_68519885ae27b.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/106859/20250627/932263.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="E02" data-keys="pics" data-info="建校 120 周年 长沙晚报 · 新浪湖南 科学馆 求真楼 校门 正门">
+<div class="ident"><a class="id" href="#E02">E02</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>校庆当天的老校门</h3><p>对照门洞、牌额和人的相对大小。校庆报道将这里写作科学馆前坪。</p><div class="meta"><span class="when">2024-10-26 校庆</span><span>长沙晚报 · 新浪湖南</span><span>发布 <time datetime="2024-10-28">2024-10-28</time></span></div></div>
+<div class="actions"><a class="open" href="https://n.sinaimg.cn/hunan/transform/116/w550h366/20241028/a1dc-5a9d38c192e6107b5cc7dc2dc8d5dafc.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.sina.cn/news/2024-10-28/detail-incucfhv9480634.d.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="E03" data-keys="recent pics estimate" data-info="长郡澄池 新浪博客 · 长郡澄池 四教 弘毅楼 科学馆 求真楼 校门 正门">
+<div class="ident"><a class="id" href="#E03">E03</a><span class="kind k-0">组图</span></div>
+<div class="view"><h3>沿池走一圈 · 八个角度</h3><p>第 1、2 张看假山与汀步，第 3、4 张看木桥与亭子，第 5、6 张分别看求真楼和弘毅楼一层，第 7、8 张看临水平台、竹简和老校门。</p><p class="estimate"><b>复原说明</b>发布时间为 2026 年 8 月，图中未标拍摄日期。桥面弧度、汀步间距和岸线按透视估计。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>新浪博客 · 长郡澄池</span><span>发布 <time datetime="2026-08-23">2026-08-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://blog.sina.com.cn/s/blog_17d0031f50102z6jm.html" target="_blank" rel="noopener noreferrer">看组图</a></div></article>
+<article id="E04" data-keys="pics" data-info="长沙市长郡中学办学介绍 长沙晚报">
+<div class="ident"><a class="id" href="#E04">E04</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>澄池白石与红枫</h3><p>红字白石旁是红枫。沿深褐色栏杆看向临水平台和后方木亭，注意斜撑与栏柱的比例。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-06-18">2025-06-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_2_2025/2025/06/18/document_news/sub_107/106859/20250618/document_news_content_6851990727d6a.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/106859/20250627/932263.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="E05" data-keys="pics" data-info="长沙三国地名传说（下） 当代中国 科学馆 求真楼">
+<div class="ident"><a class="id" href="#E05">E05</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>桥、木亭与科学馆同框</h3><p>从东向西看，近处竹简在绿篱中央，白石在左，临水平台在右，拱桥横过池面。木亭偏右，靠科学馆一侧。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>当代中国</span><span>发布 <time datetime="2021-04-04">2021-04-04</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.ourchinastory.com/images/content/authors/2021/04/當代中國-潮遊三國-長沙高鐵遊-韓玄-湖南省博物館10_x1.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.ourchinastory.com/cn/11046" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="E06" data-keys="pics" data-info="全国文明校园巡礼 新湖南 科学馆 求真楼">
+<div class="ident"><a class="id" href="#E06">E06</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从澄池石刻方向斜看</h3><p>近景是刻字石与红枫，背景可辨栈桥、亭子和后方科学馆。旧照用来核对相互关系。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>新湖南</span><span>发布 <time datetime="2018-04-24">2018-04-24</time></span></div></div>
+<div class="actions"><a class="open" href="https://img1.voc.com.cn/UpLoadFile/2018/04/24/201804241053492525.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.hunantoday.cn/news/xhn/201804/15963257.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="E07" data-keys="pics" data-info="长沙三国地名传说（下） 当代中国">
+<div class="ident"><a class="id" href="#E07">E07</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>池后韩玄墓</h3><p>近看灰石墓体、竖排红字、浮雕照壁与两侧树木。报道将墓址明确定位在长郡中学澄池后方。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>当代中国</span><span>发布 <time datetime="2021-04-04">2021-04-04</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.ourchinastory.com/images/content/authors/2021/04/當代中國-潮遊三國-長沙高鐵遊-韓玄-湖南省博物館11_x1.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.ourchinastory.com/cn/11046" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="E08" data-keys="text" data-info="韩玄墓 新浪 · 长沙历史地名">
+<div class="ident"><a class="id" href="#E08">E08</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>韩玄墓尺寸与朝向</h3><p>地方史资料记载墓体坐西朝东，长约 2.4 米、宽 1.7 米、高 1 米。花岗石碑高 1.3 米、宽约 0.34 米。用来估计池后景物的比例。</p><div class="meta"><span class="when">地方史记录</span><span>新浪 · 长沙历史地名</span><span>发布 <time datetime="2024-07-17">2024-07-17</time></span></div></div>
+<div class="actions"><a class="open" href="https://k.sina.com.cn/article_2511891927_95b86dd700101hqgq.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="E09" data-keys="recent vid" data-info=" 湖南日报 · 新湖南">
+<div class="ident"><a class="id" href="#E09">E09</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>从澄池白石看到两岸 · 00:08–00:12</h3><p>白石、竹简、低篱、木栈道和垂柳同框。左侧楼有橙色窗间墙和白灰横带，右侧有蓝色窗间墙、白横带以及靠近地面的浅色墙段和灰色细格栅。</p><div class="meta"><span class="when">校内短片，拍摄日未注明</span><span>湖南日报 · 新湖南</span><span>发布 <time datetime="2026-06-03">2026-06-03</time></span></div></div>
+<div class="actions"><a class="open" href="https://m.voc.com.cn/xhn/news/202606/32815685.html" target="_blank" rel="noopener noreferrer">看视频</a></div></article>
+<article id="E10" data-keys="recent pics estimate" data-info="长郡澄池 新浪博客 · 长郡澄池 科学馆 求真楼">
+<div class="ident"><a class="id" href="#E10">E10</a><span class="kind k-0">组图</span></div>
+<div class="view"><h3>北岸 · 求真楼桥头入口</h3><p>第 5 张从桥头看退入的玻璃门。门前有三级台阶，上方为三块独立字牌、银灰细格栅，两旁是浅灰拼石和深色窗框。第 2 张可看墙上的圆形风口。</p><p class="estimate"><b>复原说明</b>格栅密度、玻璃后空间和入口深度按透视补足。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>新浪博客 · 长郡澄池</span><span>发布 <time datetime="2026-08-23">2026-08-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://blog.sina.com.cn/s/blog_17d0031f50102z6jm.html" target="_blank" rel="noopener noreferrer">看组图</a></div></article>
+<article id="E11" data-keys="recent pics estimate" data-info="长郡澄池 新浪博客 · 长郡澄池 四教 弘毅楼">
+<div class="ident"><a class="id" href="#E11">E11</a><span class="kind k-0">组图</span></div>
+<div class="view"><h3>南岸 · 弘毅楼一层</h3><p>第 4、6 张从亭侧看弘毅楼。浅色低墙裙上是内凹窗和上亮窗，浅色立柱承接宽白挑檐，上层橙色竖片连续。</p><p class="estimate"><b>复原说明</b>临水窗台高度、柱距及未露出的室内结构按比例估算。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>新浪博客 · 长郡澄池</span><span>发布 <time datetime="2026-08-23">2026-08-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://blog.sina.com.cn/s/blog_17d0031f50102z6jm.html" target="_blank" rel="noopener noreferrer">看组图</a></div></article>
+<article id="E12" data-keys="text estimate" data-info="学校文化资源介绍 科教新报 校门 正门">
+<div class="ident"><a class="id" href="#E12">E12</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>澄池畔的旧匾</h3><p>学校投稿记录了在澄池畔重新竖立「长沙府中学堂」牌匾的经过。与 <a href="#E01" data-jump>E01</a>、<a href="#E02" data-jump>E02</a> 及 <a href="#E03" data-jump>E03</a> 第 8 张对照，可判断老校门与水景的相对位置。</p><p class="estimate"><b>复原说明</b>校园历史资料用于校史展板。游戏中文字和陈列次序重新编排。</p><div class="meta"><span class="when">长郡中学投稿</span><span>科教新报</span><span>发布 <time datetime="2025-08-27">2025-08-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://epaper.voc.com.cn/kjxb/html/2025-08/27/content_1751556.htm?div=-1" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+</section>
+<section id="museum"><div class="sec"><span class="num">F</span><h2>科学馆、校史馆与办公楼</h2><span class="qty">17 条</span></div><p class="guide">求真楼即科学馆。操场侧小门、澄池木桥侧门和牌坊旁入口分别核对。校史馆的报到地点与展厅范围需分开判断。办公楼北侧的大拱玻璃和南侧的窄窗也要分开看。</p>
+<article id="F01" data-keys="pics" data-info="长沙市长郡中学办学介绍 长沙晚报 科学馆 求真楼 校训 朴实沉毅">
+<div class="ident"><a class="id" href="#F01">F01</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>求真楼 · 操场侧小门与校训</h3><p>蓝色题字由中间的窄玻璃带分开，左列「沉毅」，右列「樸實」。下方小门内退，上有平雨棚。上层可辨锯齿形采光窗、空调外机和金属屋面收边。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-06-18">2025-06-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_2_2025/2025/06/18/document_news/sub_107/106859/20250618/document_news_content_685198bca752d.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/106859/20250627/932263.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F02" data-keys="recent pics inside" data-info="实习队参观长郡中学 大学生网报">
+<div class="ident"><a class="id" href="#F02">F02</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>标本馆森林展区</h3><p>木色圆台上的透明半球罩、绿色林景、仿真树干、深色底座和灰色地砖同框。报道明确拍摄地为来访队伍参观的长郡中学。</p><div class="meta"><span class="when">2026-04-13 研学</span><span>大学生网报</span><span>发布 <time datetime="2026-05-27">2026-05-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://cdn.9ai.org/dxswb/statics/upload/content/20260527/b1ed53d7253db886800fafafd229aab6.jpg?imageMogr2/crop/750x7500/format/webp/quality/90" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.dxswb.net/news/720226.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F03" data-keys="recent pics inside" data-info="实习队参观长郡中学 大学生网报 外廊 走廊">
+<div class="ident"><a class="id" href="#F03">F03</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>校史馆展廊</h3><p>沿走廊斜看悬挂展板、蓝橙图文、黑色灯轨和暖光低柜。照片能确认室内材质，画面未给出楼层。</p><div class="meta"><span class="when">2026-04-13 研学</span><span>大学生网报</span><span>发布 <time datetime="2026-05-27">2026-05-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://cdn.9ai.org/dxswb/statics/upload/content/20260527/de5c56baf9946e45d9391bcdb8502ece.jpg?imageMogr2/crop/750x7500/format/webp/quality/90" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.dxswb.net/news/720226.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F04" data-keys="pics" data-info="参观长郡中学校史馆 抗日战争纪念网">
+<div class="ident"><a class="id" href="#F04">F04</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>参访时的校史馆门面</h3><p>看外面的石阶、黑框玻璃门、门上方亮字和淡黄色瓷砖。作为早期门面记录，与 2026 年报到通知对读。</p><div class="meta"><span class="when">参访照片，拍摄日未注明</span><span>抗日战争纪念网</span><span>发布 <time datetime="2022-02-15">2022-02-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.krzzjn.com/uploadfile/2022/0215/20220215095030124.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.krzzjn.com/show-1172-119066.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F05" data-keys="recent text estimate" data-info="高一新生报到通知及流程 自主选拔在线">
+<div class="ident"><a class="id" href="#F05">F05</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>校史馆大厅的方位</h3><p>南门口校区的领取地点写作进门左侧的校史馆大厅。</p><p class="estimate"><b>复原说明</b>游戏把校史馆入口放在门内左侧。领取通知只定位到大厅，整馆是否迁址、展厅边界和动线仍不明确。</p><div class="meta"><span class="when">2026-07-23 领取日</span><span>自主选拔在线</span><span>发布 <time datetime="2026-07-22">2026-07-22</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.zizzs.com/gk/gaokao/225591.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="F06" data-keys="text inside estimate" data-info="长郡中学开放日报名指南 长沙本地宝">
+<div class="ident"><a class="id" href="#F06">F06</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>办公楼六楼</h3><p>开放日通知注明学院街 24 号，办公楼六楼会议室参加人数上限为 300 人。</p><p class="estimate"><b>复原说明</b>游戏按活动容量布置十排座椅。真实座位排数、出入口和舞台进深未实测。</p><div class="meta"><span class="when">开放日通知</span><span>长沙本地宝</span><span>发布 <time datetime="2025-11-21">2025-11-21</time></span></div></div>
+<div class="actions"><a class="open" href="https://cs.bendibao.com/edu/20251121/131310.shtm" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="F07" data-keys="text inside" data-info="长郡中学课堂交流活动 红网">
+<div class="ident"><a class="id" href="#F07">F07</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>办公楼四楼</h3><p>交流活动报道把一堂政治课的地点写为办公楼四楼会议室。</p><div class="meta"><span class="when">活动报道</span><span>红网</span><span>发布 <time datetime="2019-04-20">2019-04-20</time></span></div></div>
+<div class="actions"><a class="open" href="https://hn.rednet.cn/content/2019/04/20/5331989.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="F08" data-keys="text inside" data-info="湖南省队选拔方案 全国青少年信息学奥林匹克竞赛 科学馆 求真楼">
+<div class="ident"><a class="id" href="#F08">F08</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>科学馆五楼</h3><p>信息学竞赛省选方案将考点列在长郡中学科学馆五楼。可用来核对楼层，不能据此还原机位排布。</p><div class="meta"><span class="when">考点通知</span><span>全国青少年信息学奥林匹克竞赛</span><span>发布 <time datetime="2023-12-22">2023-12-22</time></span></div></div>
+<div class="actions"><a class="open" href="https://noi.cn/gs/xw/hn12/2023-12-22/810821.shtml" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="F09" data-keys="pics estimate" data-info=" 湖南名人网 · 漫游长沙 科学馆 求真楼">
+<div class="ident"><a class="id" href="#F09">F09</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>求真楼 · 操场一面两侧上楼</h3><p>两段台阶从两头向中间爬升，沿黑色直杆栏杆上到共用平台后，转向玻璃小门。面向操场有两只绿色篮架。照片还拍到了临时舞台。</p><p class="estimate"><b>复原说明</b>舞台挡住部分台阶。游戏每边取 12 级，平台高约 1.61 米。栏杆间距、花圃轮廓和门后展陈按比例补绘。</p><div class="meta"><span class="when">2024-10-26 校庆</span><span>湖南名人网 · 漫游长沙</span><span>发布 <time datetime="2024-11-13">2024-11-13</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.hunanmingren.com/uploads/20241113/2332057d6b5f0dcaab5b0709d6c01405.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.hunanmingren.com/details/971.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F10" data-keys="recent pics" data-info=" 湖南日报 · 新湖南 四教 弘毅楼 科学馆 求真楼 校训 朴实沉毅">
+<div class="ident"><a class="id" href="#F10">F10</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从草坪看科学馆与四教</h3><p>从运动场看求真楼两列蓝色校训和中间玻璃带，两侧上部墙体向外挑出。左边弘毅楼的橙色窗间墙也在画面中。</p><div class="meta"><span class="when">报道配图，拍摄日未注明</span><span>湖南日报 · 新湖南</span><span>发布 <time datetime="2026-03-05">2026-03-05</time></span></div></div>
+<div class="actions"><a class="open" href="https://img2.voc.com.cn/9/2026/03/05/6c82525122252ddc6c777eee8f3b9aa69a6880c31772723720171.jpeg?pid=37891415" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.hunantoday.cn/news/xhn/202603/31682760.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F11" data-keys="text inside estimate" data-info=" 湖南师范大学历史文化学院 科学馆 求真楼">
+<div class="ident"><a class="id" href="#F11">F11</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>科学馆二楼 · 课堂观摩</h3><p>湖南师范大学的观摩记录把活动地点写作长郡中学科学馆二楼。</p><p class="estimate"><b>复原说明</b>记录仅能确认二楼曾开展教学活动。<a href="#F12" data-jump>F12</a> 的录播教室所在楼层仍不明确。</p><div class="meta"><span class="when">4 月 17 日观摩，文中提及 2020 年课例</span><span>湖南师范大学历史文化学院</span><span>发布 <time datetime="2021-10-22">2021-10-22</time></span></div></div>
+<div class="actions"><a class="open" href="https://ls.hunnu.edu.cn/info/1030/4386.htm" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="F12" data-keys="recent text inside estimate" data-info=" 湖南师范大学历史文化学院 科学馆 求真楼">
+<div class="ident"><a class="id" href="#F12">F12</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>科学馆 · 录播教室</h3><p>湖南师范大学 2026 年公开课报道点明活动在长郡中学科学馆录播教室举行。</p><p class="estimate"><b>复原说明</b>原文未写具体楼层，机位、观摩区和相邻房间的布局按玩法安排。</p><div class="meta"><span class="when">2026-05-22 公开课</span><span>湖南师范大学历史文化学院</span><span>发布 <time datetime="2026-05-23">2026-05-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://ls.hunnu.edu.cn/info/1077/7536.htm" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="F13" data-keys="pics inside estimate" data-info="校庆校友联络员大会 长郡中学 · 凤凰湖南">
+<div class="ident"><a class="id" href="#F13">F13</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>校史馆 · 入口与玻璃隔断</h3><p>返校活动照片可辨上方馆牌、深色框玻璃、书台和后方展板。可与 <a href="#F03" data-jump>F03</a>、<a href="#F04" data-jump>F04</a> 比较进入展厅前后的视角。</p><p class="estimate"><b>复原说明</b>展厅深处的分区、档案、展品和校史沙盘为游戏创作。</p><div class="meta"><span class="when">2024-07-14 活动</span><span>长郡中学 · 凤凰湖南</span><span>发布 <time datetime="2024-07-15">2024-07-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://x0.ifengimg.com/ucms/2024_29/1AA50913CF3CC10335CE3587E414CDFE65EE1294_size102_w1080_h719.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.ifeng.com/c/8bElptL0FVM" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F14" data-keys="text inside estimate" data-info=" 华声在线 电梯 双梯">
+<div class="ident"><a class="id" href="#F14">F14</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>办公楼一层 · 大厅</h3><p>2014 年报道提到，在本部办公楼一楼大厅进行志愿填报咨询。另有四楼和六楼会议室的记录，见 <a href="#F06" data-jump>F06</a>、<a href="#F07" data-jump>F07</a>。</p><p class="estimate"><b>复原说明</b>游戏将二层设为教研办公室、三层设为资料阅览区、五层设为研讨室。楼层用途和电梯布置未见完整楼层表。</p><div class="meta"><span class="when">2014 年 7 月报道</span><span>华声在线</span><span>发布 <time datetime="2014-07-03">2014-07-03</time></span></div></div>
+<div class="actions"><a class="open" href="https://hunan.voc.com.cn/news/201407/26879072.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="F15" data-keys="pics inside estimate" data-info=" 魅力学校 · 搜狐">
+<div class="ident"><a class="id" href="#F15">F15</a><span class="kind k-0">组图</span></div>
+<div class="view"><h3>办公楼六楼 · 从后排看会场</h3><p>颁奖现场可见黑色软座、白色方格叠级吊顶、灯架、浅拱台口和木饰面。中央与两侧共三块屏幕。</p><p class="estimate"><b>复原说明</b>座椅排布按 <a href="#F06" data-jump>F06</a> 的活动容量估计。</p><div class="meta"><span class="when">2021 至 2022 学年活动</span><span>魅力学校 · 搜狐</span><span>发布 <time datetime="2022-06-03">2022-06-03</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.sohu.com/a/553717900_100187912" target="_blank" rel="noopener noreferrer">看组图</a></div></article>
+<article id="F16" data-keys="pics estimate" data-info=" 长郡中学 · 校园图文存档">
+<div class="ident"><a class="id" href="#F16">F16</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>办公楼 · 临跑道的转角</h3><p>低石座上方有三行蓝字，可见外置排水管、深色玻璃转角、半圆挑台和双幅班牌。</p><p class="estimate"><b>复原说明</b>旧照只用于参考牌面形式，文字内容与现状可能有变化。</p><div class="meta"><span class="when">2019 年 4 月校方图文</span><span>长郡中学 · 校园图文存档</span></div></div>
+<div class="actions"><a class="open" href="https://mmbiz.qpic.cn/mmbiz_jpg/6s8iaAmP90bJJbyw0Fkzh8HV8m2Y0pdRf7DBUPmibuVN8OG90VTuSEGEza0f9Sqeq7AHGJNoVvDvHMq0Jj4uU0kQ/640?wx_fmt=jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://freewechat.com/a/MzA3NTQ0NDIzOA==/2650252999/1" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="F17" data-keys="recent vid estimate" data-info=" 拾光创影 · 光厂 四教 弘毅楼 校门 正门 航拍 无人机 视频">
+<div class="ident"><a class="id" href="#F17">F17</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>办公楼南墙和四教接缝 · 01:58–02:02</h3><p>办公楼与四教交界处有一段蓝墙，墙上可辨四个圆窗。南立面顶层两侧为高窄窗，中间是竖向玻璃带。朝老校门一面的大拱玻璃见 <a href="#G05" data-jump>G05</a>。</p><p class="estimate"><b>复原说明</b>树冠挡住的一二层、窗洞尺寸和屋顶细部按可见构造推演。</p><div class="meta"><span class="when">2026 年创作，拍摄日未注明</span><span>拾光创影 · 光厂</span><span>发布 <time datetime="2026-08-29">2026-08-29</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.vjshi.com/watch/45466095.html" target="_blank" rel="noopener noreferrer">看预览</a></div></article>
+</section>
+<section id="sports"><div class="sec"><span class="num">G</span><h2>田径场、图强体育馆与地下空间</h2><span class="qty">20 条</span></div><p class="guide">北弯道外可见长沙国金中心。体育馆二楼校队训练馆、室外球台和车库改造的地下球室是三处场地。地下通道与场内设施的相对位置另据现场回忆补绘。</p>
+<article id="G01" data-keys="pics" data-info="暑期校园体育主题开放日 长沙晚报">
+<div class="ident"><a class="id" href="#G01">G01</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>操场南端向北看</h3><p>顺着绿茵场和蓝色跑道看向北端，远处白墙有彩色运动图标。可以对照草皮的深浅条带、球门和南侧运动场地。</p><div class="meta"><span class="when">2024-07-16 傍晚</span><span>长沙晚报</span><span>发布 <time datetime="2024-07-17">2024-07-17</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2024/2024/07/16/contribution/sub_104/103178/20240716/9b28e1cecc02dfa90659f4bfd9b559a1watermark1669682efe4551.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/153/20240717/880514.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G02" data-keys="recent pics" data-info="一所名校的“体育经” 新华社 · 华声在线">
+<div class="ident"><a class="id" href="#G02">G02</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>北弯道与长沙天际线</h3><p>跨栏训练照片左上有长沙国金中心双塔。近处是蓝跑道，树后有灰色低楼，右侧白墙有红、黄、绿三幅运动图标。</p><div class="meta"><span class="when">供稿日为 6 月 10 日，拍摄日未注明</span><span>新华社 · 华声在线</span><span>发布 <time datetime="2026-06-11">2026-06-11</time></span></div></div>
+<div class="actions"><a class="open" href="https://img2.voc.com.cn/9/2026/06/11/506b1d9107ff6d7d95ca024bc4646fa66541edff1781162617.jpg?pid=41804760" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.voc.com.cn/news/202606/32880770.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G03" data-keys="recent pics" data-info="一所名校的“体育经” 新华社 · 华声在线">
+<div class="ident"><a class="id" href="#G03">G03</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从草坪看田径场外墙</h3><p>武术操的队伍后方能看到北端白墙、高窗和运动剪影。右侧的墙面有两层蓝色长条窗。</p><div class="meta"><span class="when">供稿日为 6 月 10 日，拍摄日未注明</span><span>新华社 · 华声在线</span><span>发布 <time datetime="2026-06-11">2026-06-11</time></span></div></div>
+<div class="actions"><a class="open" href="https://img2.voc.com.cn/9/2026/06/11/11e61cf7e2bbfb9690c98ee094e3e73b354ae69d1781162634.jpg?pid=41804770" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.voc.com.cn/news/202606/32880770.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G04" data-keys="pics" data-info="暑期校园体育主题开放日 长沙晚报">
+<div class="ident"><a class="id" href="#G04">G04</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>跑道边的树与旗杆</h3><p>看蓝色跑道、树林和场边道路之间的距离，注意直道边界的连续性。</p><div class="meta"><span class="when">2024-07-16 傍晚</span><span>长沙晚报</span><span>发布 <time datetime="2024-07-17">2024-07-17</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_14_2024/2024/07/16/contribution/sub_104/103178/20240716/0d5b766e0d52eb94bce29984c56a1e8bwatermark1669682f5827d1.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/153/20240717/880514.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G05" data-keys="pics" data-info="长郡中学田径队 长沙晚报 体育馆 图强楼 科学馆 求真楼">
+<div class="ident"><a class="id" href="#G05">G05</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>从运动场看体育馆</h3><p>从蓝色跑道看拱形屋面、露出的钢桁架、青绿色阶梯状墙面、三组窄高窗和五环。左边办公楼有拱形玻璃，求真楼题字在这张旧照中为红色。</p><div class="meta"><span class="when">学校供图，拍摄日未注明</span><span>长沙晚报</span><span>发布 <time datetime="2022-12-14">2022-12-14</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.icswb.com/upload/site_2/2022/12/14/contribution/sub_104/103200/20221214/content_639943fa7e018_compress1_watermark1.jpeg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.icswb.com/h/100104/20221214/794082.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G06" data-keys="pics inside" data-info="赴长郡中学观摩课堂 桂电中学 体育馆 图强楼">
+<div class="ident"><a class="id" href="#G06">G06</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>体育馆内面向两副篮架</h3><p>拱顶下有弧形桁架、吊灯杆、深绿帘幕和两侧篮架。中间的大屏与横幅对应当天教学比赛。</p><div class="meta"><span class="when">2024-11-28 晚</span><span>桂电中学</span><span>发布 <time datetime="2024-12-02">2024-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.guet.edu.cn/_upload/article/images/bf/72/65b7dab947ae84b2529ccfef21dc/5fdf7922-7675-4cab-b35c-7b3722b7978b.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.guet.edu.cn/glgdzx/2024/1202/c1608a131105/page.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G07" data-keys="pics inside" data-info="赴长郡中学观摩课堂 桂电中学">
+<div class="ident"><a class="id" href="#G07">G07</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>篮架后方的看台</h3><p>从侧面能看到挑高空间、橙色座椅、栏杆及带玻璃窗的房间。</p><div class="meta"><span class="when">2024-11-28 晚</span><span>桂电中学</span><span>发布 <time datetime="2024-12-02">2024-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.guet.edu.cn/_upload/article/images/bf/72/65b7dab947ae84b2529ccfef21dc/6dbc8bdb-9cf1-40f6-b949-e9bb08eec154.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.guet.edu.cn/glgdzx/2024/1202/c1608a131105/page.htm" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G08" data-keys="recent pics inside" data-info="湘 BA 走进长郡中学 长郡中学 · 湖南易班 体育馆 图强楼">
+<div class="ident"><a class="id" href="#G08">G08</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>体育馆篮球区</h3><p>校方报道的馆内训练现场。看窗帘、看台、计时装置与篮球架的关系。</p><div class="meta"><span class="when">2026-04-18 至 19 日</span><span>长郡中学 · 湖南易班</span><span>发布 <time datetime="2026-04-23">2026-04-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://vod.hnedutv.com/218/2026/04/23/48a2a4bcd110fa3d3136ff8a934f6fea8efa845b1776912173.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://yiban.hnedutv.com/content/16372550" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G09" data-keys="pics inside" data-info="乒乓球馆的冠军墙 长沙晚报 体育馆 图强楼 球台 乒乓球桌 乒乓球">
+<div class="ident"><a class="id" href="#G09">G09</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>体育馆二楼乒乓球馆</h3><p>校队报道明确楼层。看蓝色场地、蓝色球桌、木质隔墙和柜体。该图拍的是体育馆里的训练场。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2022-10-31">2022-10-31</time></span></div></div>
+<div class="actions"><a class="open" href="https://icms.icswb.com/upload/site_14/2022/10/28/contribution/sub_104/103884/20221028/content_635b7299cea81_compress1_watermark1.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://icms.icswb.com/h/100104/20221031/787620.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G10" data-keys="recent text inside estimate" data-info="一所名校的“体育经” 新华社 · 华声在线 地下停车场 地库 车库 地下 B1 体育馆 图强楼 球台 乒乓球桌 乒乓球">
+<div class="ident"><a class="id" href="#G10">G10</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>地下车库改出的乒乓球室</h3><p>新华社记者走访时确认，地下车库改出了乒乓球室。文中另提到地面操场的 300 米跑道以及体育馆三楼的羽毛球、篮球分区。</p><p class="estimate"><b>复原说明</b>地下停车场的铁丝围网、纵向排列的球桌、一排高台和相邻跑道据现场回忆布置。网高、台数、跑道长度与车位分布尚无实拍可量。</p><div class="meta"><span class="when">2026-06-10 新华社电</span><span>新华社 · 华声在线</span><span>发布 <time datetime="2026-06-11">2026-06-11</time></span></div></div>
+<div class="actions"><a class="open" href="https://hunan.voc.com.cn/news/202606/32880770.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="G11" data-keys="recent text inside" data-info="长郡中学精毅体育 澎湃新闻 · 澎湃号 地下停车场 地库 车库 地下 B1 体育馆 图强楼">
+<div class="ident"><a class="id" href="#G11">G11</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>车库与体育馆三楼的用途</h3><p>报道提到车库改为运动场地。两张配图拍摄的是室外接力和艺术体操，未展示地下平面。</p><div class="meta"><span class="when">文字报道</span><span>澎湃新闻 · 澎湃号</span><span>发布 <time datetime="2026-05-15">2026-05-15</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.thepaper.cn/newsDetail_forward_33182550" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="G12" data-keys="text inside" data-info="学校体育访谈 生态体育 · 搜狐 地下停车场 地库 车库 地下 B1">
+<div class="ident"><a class="id" href="#G12">G12</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>地下跑道的早期记载</h3><p>访谈记录了地下车库设置跑道的情况。此文转载自 <a href="#G13" data-jump>G13</a>，两篇只代表同一次访谈。</p><div class="meta"><span class="when">文字报道</span><span>生态体育 · 搜狐</span><span>发布 <time datetime="2023-03-28">2023-03-28</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.sohu.com/a/659928970_505583" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="G13" data-keys="text inside estimate" data-info=" 体坛周报 地下停车场 地库 车库 地下 B1 球台 乒乓球桌 乒乓球">
+<div class="ident"><a class="id" href="#G13">G13</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>校长访谈原文 · 车库跑道</h3><p>采访明确提及地下车库设跑道。同文另述 2014 年增设室内 150 米跑道，以及全校有 80 张乒乓球桌。</p><p class="estimate"><b>复原说明</b>两项数字都不能直接用作地下场地的跑道长度和球台数量。</p><div class="meta"><span class="when">校长访谈</span><span>体坛周报</span><span>发布 <time datetime="2022-09-14">2022-09-14</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.ttplus.cn/publish/app/data/2022/09/14/440476/os_news.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="G14" data-keys="recent text inside estimate" data-info=" 新华社 · 新华网湖南频道 地下停车场 地库 车库 地下 B1 体育馆 图强楼 球台 乒乓球桌 乒乓球">
+<div class="ident"><a class="id" href="#G14">G14</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>新华社原稿 · 地下乒乓球室</h3><p>《一所名校的“体育经”》与 <a href="#G10" data-jump>G10</a> 为同一篇报道，确认地下车库改出乒乓球室。原稿四图分别展示跨栏、武术操、班级篮球和力量训练，均未拍到地下球室。</p><p class="estimate"><b>复原说明</b>院士路尽头、体育馆旁两处通道据现场回忆设置。连接方式、坡度、柱距、颜色及停车范围仍待连续影像核对。</p><div class="meta"><span class="when">2026-06-10 新华社电</span><span>新华社 · 新华网湖南频道</span><span>发布 <time datetime="2026-06-12">2026-06-12</time></span></div></div>
+<div class="actions"><a class="open" href="http://www.hn.news.cn/20260612/362d02189e0842ca9c9b629987c876d3/c.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="G15" data-keys="text inside estimate" data-info=" 红网 地下停车场 地库 车库 地下 B1">
+<div class="ident"><a class="id" href="#G15">G15</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>地下车库 · 戏剧社排练</h3><p>戏剧社采访提到曾利用午休及晚自习后在学校地下车库排练《广陵散》。配图拍的是正式演出。</p><p class="estimate"><b>复原说明</b>这项记录可以核实车库的日常使用，未给出地下空间形状。</p><div class="meta"><span class="when">2024 年戏剧社访谈</span><span>红网</span><span>发布 <time datetime="2024-04-27">2024-04-27</time></span></div></div>
+<div class="actions"><a class="open" href="https://edu.rednet.cn/m/content/646848/61/13792822.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="G16" data-keys="recent vid estimate" data-info=" 拾光创影 · 光厂 地下停车场 地库 车库 地下 B1 球台 乒乓球桌 乒乓球 航拍 无人机 视频">
+<div class="ident"><a class="id" href="#G16">G16</a><span class="kind k-3">视频</span></div>
+<div class="view"><h3>办公楼前的室外球台 · 02:02–02:05</h3><p>办公楼与球场之间的浅色铺装上，树丛前一字排着四张蓝色球台。球台附近可辨蓝底白线的羽毛球场和东侧篮球场。</p><p class="estimate"><b>复原说明</b>四张为该镜头里可数的室外球台，地下场地另见 <a href="#G10" data-jump>G10</a>、<a href="#G13" data-jump>G13</a>、<a href="#G14" data-jump>G14</a>。</p><div class="meta"><span class="when">2026 年创作，拍摄日未注明</span><span>拾光创影 · 光厂</span><span>发布 <time datetime="2026-08-29">2026-08-29</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.vjshi.com/watch/45466095.html" target="_blank" rel="noopener noreferrer">看预览</a></div></article>
+<article id="G17" data-keys="pics estimate" data-info=" 湖南名人网 · 漫游长沙 体育馆 图强楼">
+<div class="ident"><a class="id" href="#G17">G17</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>图强楼 · 东门正面</h3><p>门上有三块独立黑底青字匾，门套为深色，外墙有灰石分格。敞开的暖黄色门厅、两侧窄高窗、台阶和树池同框。</p><p class="estimate"><b>复原说明</b>校庆旗帜为活动布置，游戏入口的展板内容为创作。</p><div class="meta"><span class="when">2024-10-26 校庆</span><span>湖南名人网 · 漫游长沙</span><span>发布 <time datetime="2024-11-13">2024-11-13</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.hunanmingren.com/uploads/20241113/2332050d97570061d245d17b97b04231.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.hunanmingren.com/details/971.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G18" data-keys="recent pics inside estimate" data-info=" 红网长沙站">
+<div class="ident"><a class="id" href="#G18">G18</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>篮球教学观摩 · 看台上方</h3><p>蓝黄两色折叠看台上方有连续栏杆和成排窗户，桁架下悬挂灯具。对照 <a href="#G06" data-jump>G06</a>、<a href="#G07" data-jump>G07</a> 可看清场地与看台之间的高差。</p><p class="estimate"><b>复原说明</b>未由这张照片推定馆内各层平面。</p><div class="meta"><span class="when">2026-05-29 至 30 日观摩</span><span>红网长沙站</span><span>发布 <time datetime="2026-06-01">2026-06-01</time></span></div></div>
+<div class="actions"><a class="open" href="https://imgs.rednet.cn/data/24/IMAGE_TENANT_LIB/IMAGE/274/2026/6/1/89807b1b2d61411bbc345a7e510f8e1f.png" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cs.rednet.cn/m/content/646040/83/15966372.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G19" data-keys="recent pics" data-info="湘 BA 走进长郡中学 长郡中学 · 湖南易班 食堂 餐厅">
+<div class="ident"><a class="id" href="#G19">G19</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>露天篮球场 · 球场边线与植被</h3><p>深蓝中圈外是青蓝色半场，边缘有暖灰矮石、黑色围网和浓密乔木。镜头朝向食堂一带，可和 <a href="#C16" data-jump>C16</a> 的花池做法对照。</p><div class="meta"><span class="when">2026-04-18 至 19 日</span><span>长郡中学 · 湖南易班</span><span>发布 <time datetime="2026-04-23">2026-04-23</time></span></div></div>
+<div class="actions"><a class="open" href="https://vod.hnedutv.com/218/2026/04/23/05ed5bb5370f06d3d2ecd7727f655fd5ee16e45d1776912169.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://yiban.hnedutv.com/content/16372550" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="G20" data-keys="pics estimate" data-info=" 校友返校图文 · 搜狐 二教 笃实楼">
+<div class="ident"><a class="id" href="#G20">G20</a><span class="kind k-0">组图</span></div>
+<div class="view"><h3>院士像旁 · 球场的东南角</h3><p>院士像后方能看到球场的黑色菱形网、黑圆柱、蓝色地坪和绿色篮架。场边有低绿篱、红叶灌木和乔木。</p><p class="estimate"><b>复原说明</b>照片未覆盖二教出口到篮球场的完整路径。</p><div class="meta"><span class="when">2024 年 10 月返校</span><span>校友返校图文 · 搜狐</span><span>发布 <time datetime="2024-11-05">2024-11-05</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.sohu.com/a/823970977_726570" target="_blank" rel="noopener noreferrer">看组图</a></div></article>
+</section>
+<section id="food"><div class="sec"><span class="num">H</span><h2>食堂、公寓与校服</h2><span class="qty">12 条</span></div><p class="guide">先看食堂的就餐区、售餐窗和后厨，再看学生公寓。校服按季节和年级区分，旧照可以解释同一时期出现不同款式的原因。</p>
+<article id="H01" data-keys="recent pics inside estimate" data-info="食品安全督导 长沙晚报 食堂 餐厅">
+<div class="ident"><a class="id" href="#H01">H01</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>南门口校区食堂后厨</h3><p>文章图注明确写明校区。看白色瓷砖、清洗池、不锈钢台面和工作人员的着装。</p><p class="estimate"><b>复原说明</b>看不到的后厨平面、各层窗口顺序和服务通道按探索玩法安排。</p><div class="meta"><span class="when">2026-12-02 现场</span><span>长沙晚报</span><span>发布 <time datetime="2026-12-02">2026-12-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_14_2026/2026/12/02/contribution/sub_107/106398/20261202/bda1e1ae98c74a64b3fa25c369fe6919watermark16b0fb35899d46.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/161/20261202/1006693.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H02" data-keys="pics inside" data-info="返校首日的长沙校园 华声在线">
+<div class="ident"><a class="id" href="#H02">H02</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>正对售餐窗口</h3><p>参看这篇多校报道中长郡中学一节。窗口上方有屏牌，前方能看清排队区、立柱和餐桌。</p><div class="meta"><span class="when">2020-04-07 复学</span><span>华声在线</span><span>发布 <time datetime="2020-04-07">2020-04-07</time></span></div></div>
+<div class="actions"><a class="open" href="https://img2.voc.com.cn/remote/2020/04/07/555_f98bd73937a483b833f9380f48d04de1c8b82fc6.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.voc.com.cn/mobile/news/202004/24728802.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H03" data-keys="pics inside" data-info="返校首日的长沙校园 华声在线">
+<div class="ident"><a class="id" href="#H03">H03</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>就餐区广角</h3><p>看木色包柱、吊顶与餐桌凳的疏密。图中隔板和分座安排属于当时的复学措施。</p><div class="meta"><span class="when">2020-04-07 复学</span><span>华声在线</span><span>发布 <time datetime="2020-04-07">2020-04-07</time></span></div></div>
+<div class="actions"><a class="open" href="https://img2.voc.com.cn/remote/2020/04/07/555_ace0ede0949e214d61e6348bc7a55d21c40665e7.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.voc.com.cn/mobile/news/202004/24728802.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H04" data-keys="pics inside" data-info="返校首日的长沙校园 华声在线">
+<div class="ident"><a class="id" href="#H04">H04</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>餐盘近景</h3><p>从桌面高度看分格餐盘、食物和餐桌尺度。菜品只反映照片中的一餐。</p><div class="meta"><span class="when">2020-04-07 复学</span><span>华声在线</span><span>发布 <time datetime="2020-04-07">2020-04-07</time></span></div></div>
+<div class="actions"><a class="open" href="https://img2.voc.com.cn/remote/2020/04/07/555_4224c72565d84ac8ae8436bdce35d6c56075098f.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://hunan.voc.com.cn/mobile/news/202004/24728802.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H05" data-keys="pics" data-info="长郡中学大课间 长沙晚报">
+<div class="ident"><a class="id" href="#H05">H05</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>跑道旁的课间操</h3><p>看蓝白运动校服外套、训练背心和相邻的楼体色块。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-02-18">2025-02-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_14_2025/2025/02/18/contribution/sub_104/103200/20250218/eb58126ef792a06415b9061911022c5cwatermark67b411957dd05.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/100104/20250218/913267.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H06" data-keys="pics" data-info="长郡中学大课间 长沙晚报 秋装 熊猫服">
+<div class="ident"><a class="id" href="#H06">H06</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>草地上的熊猫服</h3><p>看白肩、深蓝袖口和上衣拼接线。与晚自习组图里的短袖、冬季课堂里的蓝色外套对照。</p><div class="meta"><span class="when">拍摄日期未注明</span><span>长沙晚报</span><span>发布 <time datetime="2025-02-18">2025-02-18</time></span></div></div>
+<div class="actions"><a class="open" href="https://cswb.icswb.com/upload/site_14_2025/2025/02/18/contribution/sub_104/103200/20250218/59f2a218e2c017776e50c71f61aa4b1bwatermark67b411a034c4e.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cswb.icswb.com/h/100104/20250218/913267.html" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H07" data-keys="recent text inside estimate" data-info="长郡食堂日常 长郡中学 · 远播 食堂 餐厅">
+<div class="ident"><a class="id" href="#H07">H07</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>食堂二楼 · 领汤窗口</h3><p>校园文章提到高三师生在食堂二楼 1 号窗口领汤，每层都有意见墙。配合 <a href="#H02" data-jump>H02</a>、<a href="#H03" data-jump>H03</a> 可以区分取餐窗口和就餐区。</p><p class="estimate"><b>复原说明</b>售餐品种与窗口分工可能随学期调整。</p><div class="meta"><span class="when">校园文章</span><span>长郡中学 · 远播</span><span>发布 <time datetime="2026-09-02">2026-09-02</time></span></div></div>
+<div class="actions"><a class="open" href="https://guoji.114study.com/school/cjzx/news/30723/" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="H08" data-keys="pics estimate" data-info=" 长沙中考网 厕所 洗手间 卫生间 电梯 双梯 宿舍 学生公寓 校门 正门">
+<div class="ident"><a class="id" href="#H08">H08</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>两栋学生公寓的早期入口</h3><p>早期走访记录在校门内右侧看到两栋学生公寓，提及新楼有电梯、寝室内有独立洗手间。</p><p class="estimate"><b>复原说明</b>照片用于辨认当年的入口关系。寝室家具与现行床位数量仍需近期资料核对。</p><div class="meta"><span class="when">旧照，拍摄日未注明</span><span>长沙中考网</span><span>发布 <time datetime="2012-12-05">2012-12-05</time></span></div></div>
+<div class="actions"><a class="open" href="https://files.eduuu.com/img/2012/12/06/095750_50bffb9e7e187.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://cs.zhongkao.com/e/20121205/50bf396f883e3.shtml" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H09" data-keys="pics inside estimate" data-info=" 贵阳师生赴长沙参访记录 电梯 双梯">
+<div class="ident"><a class="id" href="#H09">H09</a><span class="kind k-0">实拍</span></div>
+<div class="view"><h3>公寓与电梯厅 · 室内材料</h3><p>看参访文章第七段的照片。可见黑色门套、深浅两色墙裙、原木色床架和浅色石材电梯厅。</p><p class="estimate"><b>复原说明</b>同组照片涉及多处室内，不能据此给普通教学楼定位电梯。</p><div class="meta"><span class="when">2024 年 2 月参访</span><span>贵阳师生赴长沙参访记录</span><span>发布 <time datetime="2025-06-25">2025-06-25</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.gymzzx.cn/download/ueditor/image/20250701/6388697954352624127043179.jpg" target="_blank" rel="noopener noreferrer">看原图</a><a class="source" href="https://www.gymzzx.cn/?c=53&amp;m=791" target="_blank" rel="noopener noreferrer">查看出处</a></div></article>
+<article id="H10" data-keys="text inside estimate" data-info=" 学生公寓电梯采购公告 · 采招网 电梯 双梯 宿舍 学生公寓">
+<div class="ident"><a class="id" href="#H10">H10</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>学生公寓 · 两部电梯</h3><p>学生公寓电梯采购结果公告（CSCG-202506060022）列明两部电梯，采购人地址是学院街 24 号。每部载重 1,050 千克，额定速度 1.75 米每秒，规格后缀分别为 12/11/11 和 13/13/13。</p><p class="estimate"><b>复原说明</b>公告未列出两部电梯各自服务的楼栋和楼层。游戏在 12 层公寓采用并排双梯，轿厢尺寸与停靠分配均为设计值。</p><div class="meta"><span class="when">采购结果</span><span>学生公寓电梯采购公告 · 采招网</span><span>发布 <time datetime="2025-10-14">2025-10-14</time></span></div></div>
+<div class="actions"><a class="open" href="https://m.bidcenter.com.cn/newsrili-4-383750462.html" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="H11" data-keys="recent text estimate" data-info=" 长沙晚报 · 新浪 秋装 熊猫服 校训 朴实沉毅">
+<div class="ident"><a class="id" href="#H11">H11</a><span class="kind k-2">文字</span></div>
+<div class="view"><h3>新旧熊猫服 · 胸前字样</h3><p>2026 级新生秋装改用「长郡中学」全称，去掉校训方章。<a href="#H05" data-jump>H05</a>、<a href="#H06" data-jump>H06</a> 可对照旧款的白色前胸、深色身片、斜拼袖和半拉链立领。</p><p class="estimate"><b>复原说明</b>主角保留旧款，部分同学使用新版字样。角色形象、书包与饰品均为原创。</p><div class="meta"><span class="when">2026 级秋装</span><span>长沙晚报 · 新浪</span><span>发布 <time datetime="2026-07-29">2026-07-29</time></span></div></div>
+<div class="actions"><a class="open" href="https://finance.sina.com.cn/jjxw/2026-07-29/doc-iniknrqy9979565.shtml" target="_blank" rel="noopener noreferrer">读原文</a></div></article>
+<article id="H12" data-keys="pics estimate" data-info=" 人民网湖南 · 搜狐转载">
+<div class="ident"><a class="id" href="#H12">H12</a><span class="kind k-0">组图</span></div>
+<div class="view"><h3>夏装与冬装 · 领口和袖标</h3><p>班级合影可见白色衣身与蓝袖翻领。<a href="#D12" data-jump>D12</a> 对照深蓝短袖，<a href="#D01" data-jump>D01</a> 至 <a href="#D05" data-jump>D05</a> 观察袖标、后领小方章与冬装蓝色过肩下的浅色滚边。</p><p class="estimate"><b>复原说明</b>服装颜色随光线变化，布料、褶皱、鞋袜和随身物品由游戏绘制。</p><div class="meta"><span class="when">高三班级旧照</span><span>人民网湖南 · 搜狐转载</span><span>发布 <time datetime="2023-07-28">2023-07-28</time></span></div></div>
+<div class="actions"><a class="open" href="https://www.sohu.com/a/706965374_120578424" target="_blank" rel="noopener noreferrer">看组图</a></div></article>
+</section>
+</main></div><footer><div class="wrap"><span>索引只链接原站，不收录实拍文件。部分站点可能要求验证，原图打不开时可点出处查看图文。航拍时间对应原站公开预览。</span><a href="#top">返回页首 ↑</a></div></footer><script>(() => {
+  const one=(s,root=document)=>root.querySelector(s)
+  const all=(s,root=document)=>[...root.querySelectorAll(s)]
+  const sections=all("section").map(el=>({el,link:one('.rail a[href="#'+el.id+'"]'),title:one('h2',el).textContent,items:all('article',el)}))
+  const tags=all('.choices button'), field=one('#word'), total=one('#total')
+  const words=t=>t.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  let filter='all'
+  function mark(){
+    const cur=sections.filter(s=>!s.el.hidden&&s.el.getBoundingClientRect().top<150).pop() || sections.find(s=>!s.el.hidden)
+    for(const s of sections){
+      if(s===cur)s.link.setAttribute('aria-current','location')
+      else s.link.removeAttribute('aria-current')
+    }
+  }
+  function update(){
+    const terms=words(field.value)
+    let n=0
+    for(const s of sections){
+      let count=0
+      for(const a of s.items){
+        const hay=(a.textContent+' '+a.dataset.info).toLowerCase()
+        const show=(filter==='all'||a.dataset.keys.split(' ').includes(filter))&&terms.every(t=>hay.includes(t))
+        a.hidden=!show
+        count+=+show
+      }
+      s.el.hidden=s.link.hidden=!count
+      one('.qty',s.el).textContent=count+' 条'
+      n+=count
+    }
+    total.textContent=n+' / '+document.querySelectorAll('article').length+' 条'
+    one('#empty').hidden=!!n
+    tags.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.filter===filter)))
+    mark()
+  }
+  function start(){
+    if(one(".tools").getBoundingClientRect().top<1&&getComputedStyle(one(".tools")).position==="sticky"){
+      window.scrollTo({top:one("header").offsetHeight})
+    }
+  }
+  field.addEventListener('input',()=>{start();update()})
+  field.addEventListener('keydown',e=>{if(e.key==='Escape'){field.value='';update()}})
+  for(const b of tags)b.addEventListener('click',()=>{filter=b.dataset.filter;start();update()})
+  one('#reset').addEventListener('click',()=>{filter='all';field.value='';update();field.focus()})
+  document.addEventListener('scroll',mark,{passive:true})
+  window.addEventListener('resize',mark)
+  function showLinked(id){
+    const article=document.getElementById(id)
+    if(article && article.tagName==='ARTICLE' && article.hidden){filter='all';field.value='';update()}
+  }
+  document.addEventListener('click',event=>{
+    const target=event.target.closest('[data-jump]')
+    if(target)showLinked(target.hash.slice(1))
+  })
+  window.addEventListener('hashchange',()=>showLinked(location.hash.slice(1)))
+  update()
+})()
+</script></body></html>
