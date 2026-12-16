@@ -270,7 +270,7 @@ export class Hud {
         }
       }
       const entries=[
-        ['WASD','移动或驾驶'],['鼠标拖动','转动视角'],['Shift / L','加速或慢走'],['空格','跳跃、刹车或击球'],
+        ['WASD','移动或驾驶'],['移动鼠标','转动视角'],['Shift / L','加速或慢走'],['空格','跳跃、刹车或击球'],
         ['E','进门、互动或选楼层'],['F','上下车'],['R / G','叫单车或汽车'],['V / Z','第一人称或回头'],
         ['滚轮','调整镜头远近'],['M','地图与快速到达'],['C / T','换校服或换时段'],['H / P','隐藏界面或拍照'],
         ['Q / B','鸣笛或切换校歌'],['X','出楼或退出挑战']
@@ -462,7 +462,7 @@ export class Hud {
     if(this.touch||g.activity||g.helpLeft<=.06||!g.prefs.showHelp)return;
     const items=g.room&&!g.room.garage?[['E','互动'],['M','平面图'],['X','出楼']]:
       g.schoolArea?[['WASD','移动'],['E','互动'],['M','本层导览'],['Esc','菜单']]:
-      p.mode==='foot'?[['WASD','移动'],['拖动','转视角'],['M','地图'],['Esc','菜单']]:
+      p.mode==='foot'?[['WASD','移动'],['鼠标','转视角'],['M','地图'],['Esc','菜单']]:
       [['W/S','前进倒车'],['空格','刹车'],['F','下车'],['Q',p.mode==='bike'?'响铃':'鸣笛']];
     c.save();c.globalAlpha*=Math.min(1,g.helpLeft*2);
     const w=items.length===3?287:413;

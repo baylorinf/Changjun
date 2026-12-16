@@ -1,4 +1,5 @@
 import {Game} from './game.js';
+import {mouseLook} from './mouseLook.js';
 import {constructWorld} from './world.js';
 import {filmRenderer} from './film.js';
 import {Hud} from './hud.js';
@@ -7,7 +8,7 @@ import {chapters} from './routes.js';
 
 const $=name=>document.getElementById(name);
 const screen=$('view'),ui=$('hud'),loading=$('load');
-let g,hud,film,ended=false,manual=false,focusTime=0,dirty=true,inTitle=false;
+let g,hud,film,mouse,ended=false,manual=false,focusTime=0,dirty=true,inTitle=false;
 const prevKeys=new Set(),touchKeys=new Map(),hands=new Map();
 let jump=false,pausedAuto=false,scrollTimer=0;
 const press=k=>prevKeys.has(k)||Array.from(touchKeys.values()).includes(k);
@@ -242,12 +243,15 @@ function dragStick(j,p){
   j.fast=d>96;j.dx=d<8?0:x/Math.max(56,d);j.dy=d<8?0:y/Math.max(56,d);
 }
 function connect(){
+  mouse=mouseLook(ui,g,touchOnly,pause);
   addEventListener('keydown',e=>{
     if(e.metaKey||e.altKey||e.ctrlKey)return;
     if(['F5','F12'].includes(e.code))return;
     e.preventDefault();
+    if(e.code==='Escape'&&mouse.skipEscape())return;
     if(g.screen==='play')prevKeys.add(e.code);
     activate(e.code,e.repeat);
+    mouse.sync(e.isTrusted&&!e.repeat&&e.code!=='Escape');
   });
   addEventListener('keyup',e=>prevKeys.delete(e.code));
   addEventListener('blur',()=>clearKeys());
@@ -261,30 +265,55 @@ function connect(){
       if(pausedAuto&&g.screen==='pause')g.notify('按 Esc 继续');
       focusTime=0;dirty=true;
     }
+    mouse.sync();
   });
   addEventListener('resize',resize);
   addEventListener('fullscreenchange',resize);
   window.addEventListener('pagehide',()=>g.save());
   ui.addEventListener('contextmenu',e=>e.preventDefault());
+  // Chromium freezes clientX/Y at the position of a locked mouse, even
+  // on the first touchscreen pointerdown. Use the original touch location
+  // after unlocking so a tap on the map doesn't become a camera drag.
+  let firstTouch=null;
   ui.addEventListener('pointerdown',e=>{
     e.preventDefault();ui.focus({preventScroll:true});g.audio.wake();dirty=true;
+    const switching=e.pointerType==='touch'&&document.pointerLockElement===ui;
+    mouse.device(e.pointerType);
+    if(switching){firstTouch=e.pointerId;return}
+    pointerStart(e);
+  });
+  ui.addEventListener('touchstart',e=>{
+    if(firstTouch==null)return;
+    const t=e.changedTouches[0],id=firstTouch;
+    firstTouch=null;
+    if(t)pointerStart({pointerId:id,pointerType:'touch',clientX:t.clientX,clientY:t.clientY});
+  },{passive:true});
+  function pointerStart(e){
     if(g.transition)return;
+    if(mouse.active){
+      mouse.sync(e.isTrusted);
+      if(e.button===0&&(g.hoops||g.ping))jump=true;
+      return;
+    }
     if(e.pointerType==='touch'&&!hud.touch){hud.touch=true;resize();hud.paint(performance.now()/1000)}
     const id=e.pointerId,p=hud.toUI(e.clientX,e.clientY),q=hud.hit(p);
-    ui.setPointerCapture(id);
+    // On hybrid laptops touch may follow a locked mouse. Touch already
+    // has implicit capture, and pointer lock can take a tick to release.
+    if(e.pointerType==='pen'&&!document.pointerLockElement)ui.setPointerCapture(id);
     if(q?.action==='touch'){
       touchKeys.set(id,q.arg);activate(q.arg);return;
     }
     if(q?.action==='joystick'){
       if(!hud.joystick)hud.joystick={id,...p,dx:0,dy:0};return;
     }
-    if(q){pointer(q,p);return}
+    if(q){pointer(q,p);mouse.sync(e.isTrusted&&e.pointerType==='mouse');return}
     if(g.screen==='play'){
       if(g.hoops||g.ping){jump=true;return}
       hands.set(id,p);ui.style.cursor='grabbing';
     }
-  });
+  }
   ui.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse'&&mouse.active)return;
     const id=e.pointerId,p=hud.toUI(e.clientX,e.clientY),j=hud.joystick,q=hands.get(id);
     if(j&&j.id===id){dragStick(j,p);return}
     if(q&&g.screen==='play'&&!g.look&&!g.activity?.table){
@@ -298,9 +327,10 @@ function connect(){
     }
   });
   const up=e=>{
-    const id=e.pointerId;hands.delete(id);touchKeys.delete(id);
+    const id=e.pointerId;if(id===firstTouch)firstTouch=null;
+    hands.delete(id);touchKeys.delete(id);
     if(id===hud.joystick?.id)hud.joystick=null;
-    ui.style.cursor=g.screen==='play'?'grab':'default';
+    ui.style.cursor=mouse.active?'none':g.screen==='play'?'grab':'default';
   };
   for(const i of ['pointerup','pointercancel','lostpointercapture'])ui.addEventListener(i,up);
   ui.addEventListener('wheel',e=>{
@@ -329,6 +359,7 @@ let redraw=0;
 function loop(now){
   if(ended||manual)return;
   if(!document.hidden){
+    mouse.sync();
     const dt=focusTime?clamp((now-focusTime)/1000,0,.094):1/60;focusTime=now;
     const modal=g.screen==='map'||g.screen==='pause'||g.screen==='floors';
     try{

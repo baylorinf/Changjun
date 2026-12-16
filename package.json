@@ -6,10 +6,11 @@
   "description": "长郡 · 放学后 / A single-player 3D adventure around a Changsha campus",
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "npm run test:logic && npm run test:walk && npm run test:maps && npm run test:story && npm run test:rides && npm run test:interiors",
+    "test": "npm run test:logic && npm run test:walk && npm run test:maps && npm run test:mouse && npm run test:story && npm run test:rides && npm run test:interiors",
     "test:logic": "node --test tests/logic.test.mjs",
     "test:walk": "node tests/walk.mjs",
     "test:maps": "node tests/maps.mjs",
+    "test:mouse": "node tests/mouse.mjs",
     "test:story": "node tests/story.mjs",
     "test:rides": "node tests/rides.mjs",
     "test:interiors": "node tests/interiors.mjs",
